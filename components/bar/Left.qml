@@ -11,6 +11,17 @@ RowLayout {
     spacing: 6
 
     Loader {
+        id: layouts
+
+        active: Config.bar.widgets.layouts
+        visible: layouts.active
+        asynchronous: true
+        Layout.rightMargin: 2
+
+        sourceComponent: Nullspace.Layouts {}
+    }
+
+    Loader {
         id: wrkspc
 
         active: Config.bar.widgets.workspaces
@@ -18,21 +29,6 @@ RowLayout {
         asynchronous: true
         Layout.alignment: Qt.AlignVCenter
         sourceComponent: active ? workspacesComponent : null
-    }
-
-    Separator {
-        visible: layouts.visible && wrkspc.visible
-    }
-
-    Loader {
-        id: layouts
-
-        active: Config.bar.widgets.layouts
-        visible: layouts.active
-        asynchronous: true
-        Layout.leftMargin: 2
-
-        sourceComponent: Nullspace.Layouts {}
     }
 
     Component {
