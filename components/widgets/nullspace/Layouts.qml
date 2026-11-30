@@ -50,6 +50,8 @@ Item {
 
             text: root.icon
             color: root.colMain
+            leftPadding: 4
+            rightPadding: 4
 
             font {
                 family: "Symbols Nerd Font"

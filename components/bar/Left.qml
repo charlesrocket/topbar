@@ -16,7 +16,6 @@ RowLayout {
         active: Config.bar.widgets.layouts
         visible: layouts.active
         asynchronous: true
-        Layout.rightMargin: 2
 
         sourceComponent: Nullspace.Layouts {}
     }
