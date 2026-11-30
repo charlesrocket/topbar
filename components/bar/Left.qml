@@ -20,6 +20,21 @@ RowLayout {
         sourceComponent: active ? workspacesComponent : null
     }
 
+    Separator {
+        visible: layouts.visible && wrkspc.visible
+    }
+
+    Loader {
+        id: layouts
+
+        active: Config.bar.widgets.layouts
+        visible: layouts.active
+        asynchronous: true
+        Layout.leftMargin: 2
+
+        sourceComponent: Nullspace.Layouts {}
+    }
+
     Component {
         id: workspacesComponent
 

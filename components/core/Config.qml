@@ -111,6 +111,7 @@ Singleton {
                 // widgets
                 property JsonObject widgets: JsonObject {
                     property bool workspaces: true
+                    property bool layouts: true
                     property bool title: true
                     property bool stats: false
                     property bool audio: true

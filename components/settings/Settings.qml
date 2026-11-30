@@ -1031,6 +1031,14 @@ FloatingWindow {
                                         }
 
                                         SettingRow {
+                                            label: "Layouts"
+                                            targetObject: Config.bar.widgets
+                                            targetProperty: "layouts"
+                                            valueType: "bool"
+                                            first: true
+                                        }
+
+                                        SettingRow {
                                             label: "Title"
                                             targetObject: Config.bar.widgets
                                             targetProperty: "title"
