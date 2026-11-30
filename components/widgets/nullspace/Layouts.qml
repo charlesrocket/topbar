@@ -17,11 +17,11 @@ Item {
     readonly property var layoutIcons: ({
                                             "vtile": "",
                                             "vgrid": "",
-                                            "htile": "",
-                                            "hrtile": "",
+                                            "htile": "",
+                                            "hrtile": "",
                                             "monocle": "",
                                             "hgrid": "",
-                                            "float": ""
+                                            "float": ""
                                         })
     readonly property string layoutName: NullspaceIpc.layoutName
     readonly property string icon: layoutIcons[layoutName] ?? ""
