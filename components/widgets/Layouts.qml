@@ -42,21 +42,32 @@ Item {
 
         anchors.left: parent.left
         anchors.verticalCenter: parent.verticalCenter
-        width: layoutText.width
-        height: layoutText.height
+        width: layoutRect.width
+        height: layoutRect.height
 
-        Text {
-            id: layoutText
+        Rectangle {
+            id: layoutRect
 
-            text: root.icon
+            anchors.centerIn: parent
             color: root.colMain
-            leftPadding: 4
-            rightPadding: 4
+            width: layoutText.width
+            height: layoutText.height + 2
+            radius: 4
 
-            font {
-                family: "Symbols Nerd Font"
-                pixelSize: root.fontSize
-                bold: true
+            Text {
+                id: layoutText
+
+                anchors.centerIn: parent
+                text: root.icon
+                color: Config.colors.bg
+                leftPadding: 4
+                rightPadding: 4
+
+                font {
+                    family: "Symbols Nerd Font"
+                    pixelSize: root.fontSize
+                    bold: true
+                }
             }
         }
 
