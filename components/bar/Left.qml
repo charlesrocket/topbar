@@ -16,6 +16,7 @@ RowLayout {
         active: Config.bar.widgets.layouts
         visible: layouts.active
         asynchronous: true
+        Layout.alignment: Qt.AlignVCenter
         Layout.rightMargin: 2
 
         sourceComponent: Layouts {}

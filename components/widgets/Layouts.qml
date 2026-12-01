@@ -27,9 +27,9 @@ Item {
     readonly property string layoutName: NullspaceIpc.layoutName
     readonly property string icon: layoutIcons[layoutName] ?? ""
 
-    implicitWidth: layoutText.width + (hoverDetector.containsMouse
-                                       ? infoContainer.width + 8 : 0)
-    implicitHeight: layoutText.height
+    implicitWidth: layoutContainer.width + (hoverDetector.containsMouse
+                                            ? infoContainer.width + 6 : 0)
+    implicitHeight: layoutContainer.height
 
     Behavior on implicitWidth {
         NumberAnimation {
@@ -51,8 +51,8 @@ Item {
 
             anchors.centerIn: parent
             color: root.colMain
-            width: layoutText.width
-            height: layoutText.height + 2
+            width: Math.ceil(layoutText.contentWidth) + 7
+            height: Math.ceil(layoutText.contentHeight) + 3
             radius: 4
 
             Text {
@@ -61,8 +61,8 @@ Item {
                 anchors.centerIn: parent
                 text: root.icon
                 color: root.colText
-                leftPadding: 4
-                rightPadding: 4
+                horizontalAlignment: Text.AlignHCenter
+                verticalAlignment: Text.AlignVCenter
 
                 font {
                     family: "Symbols Nerd Font"
