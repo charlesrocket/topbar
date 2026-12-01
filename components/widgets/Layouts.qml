@@ -10,7 +10,8 @@ Item {
 
     property color colMain: Config.colors.fg
     property color colBg: "transparent"
-    property color colBorder: Config.colors.purple
+    property color colBorder: Config.colors.fg
+    property color colText: Config.colors.bg
     property int slideDuration: Config.appearance.animDuration
     property int fontSize: Config.appearance.fontSize
     property string fontFamily: "FiraCode Nerd Font"
@@ -59,7 +60,7 @@ Item {
 
                 anchors.centerIn: parent
                 text: root.icon
-                color: Config.colors.bg
+                color: root.colText
                 leftPadding: 4
                 rightPadding: 4
 
