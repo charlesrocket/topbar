@@ -47,7 +47,14 @@ Singleton {
         }
         return false;
     }
-    property var mangoOutput: null
+    readonly property var mangoOutput: {
+        if (!root.isMango)
+            return null;
+        const outs = MangoIpc.outputs;
+        if (!outs || outs.length === 0)
+            return null;
+        return outs.find(o => o.active) ?? outs[0];
+    }
     property var locale: Qt.locale(Config.general.locale)
     property bool ecoMode: false
     property bool barsLocked: false
@@ -274,16 +281,6 @@ Singleton {
         root.osdRequested(icon, value, muted);
     }
 
-    function updateMangoState() {
-        if (!root.isMango) {
-            root.mangoOutput = null;
-            return;
-        }
-
-        const outputs = MangoIpc.outputs;
-        root.mangoOutput = outputs.length > 0 ? outputs[0] : null;
-    }
-
     function getOsIcon() {
         if (root.osId === "freebsd")
             return "󰣠";
@@ -305,15 +302,6 @@ Singleton {
     onEcoModeChanged: System.interval = ecoMode ? 35000 : 3000
     onDashboardPresentChanged: root.uptime = System.uptime()
     onFullScreenChanged: ecoMode = fullScreen
-    Component.onCompleted: root.updateMangoState()
-
-    Connections {
-        function onOutputsChanged() {
-            root.updateMangoState();
-        }
-
-        target: root.isMango ? MangoIpc : null
-    }
 
     Connections {
         function onValuesChanged() {

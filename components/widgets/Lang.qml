@@ -1,5 +1,5 @@
 import QtQuick
-
+import TopBar.Mango
 import TopBar.Nullspace
 
 import qs.core
@@ -11,19 +11,22 @@ Rectangle {
     property color colMain: Config.colors.fg
     property color colBorder: Qt.darker(Config.colors.accent, 1.5)
     property color colBackground: "transparent"
-    property string currentLayout: switch (States.desktop) {
-                                   case "nullspace":
-                                       return NullspaceIpc.kbLayout;
-                                   case "mango":
-                                       return mangoOutput.kbLayout;
-                                   default:
-                                       return null;
-                                   }
+    readonly property string currentLayout: {
+        switch (States.desktop) {
+        case "nullspace":
+            return NullspaceIpc.available ? NullspaceIpc.kbLayout : "";
+        case "mango":
+            return States.mangoOutput?.kbLayout ?? "";
+        default:
+            return "";
+        }
+    }
 
-    width: layoutText.width + 8
-    height: layoutText.height
+    implicitWidth: Math.max(Math.ceil(layoutText.implicitWidth) + 8, 24)
+    implicitHeight: Math.ceil(layoutText.implicitHeight) + 2
     color: colBackground
     border.color: colBorder
+    border.width: 1
     radius: 4
 
     Text {
