@@ -11,7 +11,14 @@ Rectangle {
     property color colMain: Config.colors.fg
     property color colBorder: Qt.darker(Config.colors.accent, 1.5)
     property color colBackground: "transparent"
-    property string currentLayout: NullspaceIpc.kbLayout
+    property string currentLayout: switch (States.desktop) {
+                                   case "nullspace":
+                                       return NullspaceIpc.kbLayout;
+                                   case "mango":
+                                       return mangoOutput.kbLayout;
+                                   default:
+                                       return null;
+                                   }
 
     width: layoutText.width + 8
     height: layoutText.height

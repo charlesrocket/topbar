@@ -135,34 +135,8 @@ RowLayout {
         visible: lang.active
         Layout.alignment: Qt.AlignVCenter
         asynchronous: true
-        sourceComponent: switch (States.desktop) {
-                         case "nullspace":
-                             return nullspaceLang;
-                         case "mango":
-                             return mangoLang;
-                         }
 
-        Component {
-            id: nullspaceLang
-
-            Item {
-                implicitWidth: childrenRect.width
-                implicitHeight: childrenRect.height
-
-                Nullspace.Lang {}
-            }
-        }
-
-        Component {
-            id: mangoLang
-
-            Item {
-                implicitWidth: childrenRect.width
-                implicitHeight: childrenRect.height
-
-                Mango.Lang {}
-            }
-        }
+        sourceComponent: Lang {}
     }
 
     // clock

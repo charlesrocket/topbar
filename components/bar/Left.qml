@@ -17,7 +17,7 @@ RowLayout {
         visible: layouts.active
         asynchronous: true
 
-        sourceComponent: Nullspace.Layouts {}
+        sourceComponent: Layouts {}
     }
 
     Loader {
