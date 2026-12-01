@@ -20,7 +20,7 @@ namespace topbar::nullspace {
 
 namespace {
 // NOLINTBEGIN(misc-include-cleaner)
-constexpr int RECONNECT_INTERVAL_MS = 3000;
+constexpr int RECONNECT_INTERVAL_MS = 10000;
 } // namespace
 
 const wl_registry_listener &IpcClient::registryListener() {
@@ -146,14 +146,26 @@ void IpcClient::teardown() {
     }
 }
 
-void IpcClient::tryReconnect() { this->connectSocket(); }
+void IpcClient::tryReconnect() {
+    this->mReconnectTimer.disconnect(this); // one try
+    this->connectSocket();
+}
 
 void IpcClient::onReadable() {
-    if (wl_display_dispatch(this->mDisplay) < 0) {
-        qCWarning(logNullspaceIpc) << "Wayland dispatch failed; reconnecting";
+    if (wl_display_prepare_read(this->mDisplay) != 0) {
+        wl_display_dispatch_pending(this->mDisplay);
+        return;
+    }
+
+    if (wl_display_read_events(this->mDisplay) < 0
+        || wl_display_dispatch_pending(this->mDisplay) < 0) {
+        qCWarning(logNullspaceIpc) << "Wayland read failed; reconnecting";
         this->teardown();
         this->mReconnectTimer.start(RECONNECT_INTERVAL_MS);
+        return;
     }
+
+    this->flush();
 }
 
 void IpcClient::flush() {
