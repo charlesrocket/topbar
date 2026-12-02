@@ -2,6 +2,45 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.6.0] - 2026-12-02
+
+### Bug Fixes
+
+- Update `lock` command
+- Update `shutdown` command
+- Connect nullspace
+- Update cfg keys
+- Move layout icon
+- Adjust layout icon spacing
+- Adjust layout icons
+- Frame layout icon
+- Adjust layout widget margin
+- Improve keyboard layout calls
+- Change reconnect policy
+- Change layout text frame
+- Adjust layout icon container
+- Update `hasVisibleWindow`
+- Wire `roundedCorners`
+- Adjust layout icon frame
+
+### Documentation
+
+- Update features
+
+### Features
+
+- Add `Layouts` widget
+- Add dock
+
+### Performance
+
+- Only commit partial damage
+
+### Refactor
+
+- Drop `dropdownBottom`
+- Move nullspace widgets
+
 ## [0.5.3] - 2026-11-24
 
 ### Bug Fixes
