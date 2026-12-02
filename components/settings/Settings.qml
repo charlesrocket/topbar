@@ -140,8 +140,8 @@ FloatingWindow {
                                 Repeater {
                                     model: ["General", "Appearance", "Bar",
                                         "Notifications", "Services", "Desktop",
-                                        "Spaces", "Lockscreen", "Session",
-                                        "About"]
+                                        "Dock", "Spaces", "Lockscreen",
+                                        "Session", "About"]
 
                                     delegate: Button {
                                         id: tabButton
@@ -1290,6 +1290,58 @@ FloatingWindow {
                                             valueType: "bool"
                                             last: true
                                             description: "On-screen display."
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        // dock
+                        Loader {
+                            active: SwipeView.isCurrentItem
+                                    || SwipeView.isNextItem
+                                    || SwipeView.isPreviousItem
+
+                            sourceComponent: FadingScrollView {
+                                id: dockScroll
+
+                                ColumnLayout {
+                                    width: dockScroll.scrollView.width
+                                    spacing: root.gap
+
+                                    SettingLabel {
+                                        label: "Geometry"
+                                    }
+
+                                    ColumnLayout {
+                                        id: dockSection
+
+                                        implicitWidth: dockScroll.width
+                                        spacing: root.gap
+
+                                        Component.onCompleted: {
+                                            root.validateSection(Config.dock,
+                                                                 dockSection,
+                                                                 "Config.dock",
+                                                                 null);
+                                        }
+
+                                        SettingRow {
+                                            label: "Enabled"
+                                            targetObject: Config.dock
+                                            targetProperty: "enabled"
+                                            valueType: "bool"
+                                            first: true
+                                        }
+
+                                        SettingRow {
+                                            label: "Icon size"
+                                            targetObject: Config.dock
+                                            targetProperty: "iconSize"
+                                            valueType: "int"
+                                            last: true
+                                            description:
+                                                "Application icon size."
                                         }
                                     }
                                 }

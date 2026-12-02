@@ -15,6 +15,7 @@ Singleton {
     property alias general: settings.general
     property alias bar: settings.bar
     property alias desktop: settings.desktop
+    property alias dock: settings.dock
     property alias notifications: settings.notifications
     property alias services: settings.services
     property alias lockscreen: settings.lockscreen
@@ -130,6 +131,12 @@ Singleton {
             property JsonObject desktop: JsonObject {
                 property bool launcher: true
                 property bool osd: true
+            }
+
+            // app dock (stacking)
+            property JsonObject dock: JsonObject {
+                property bool enabled: true
+                property int iconSize: 42
             }
 
             // toasts

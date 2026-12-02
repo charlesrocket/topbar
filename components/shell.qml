@@ -14,6 +14,12 @@ ShellRoot {
 
     Panel {}
 
+    LazyLoader {
+        active: Config.dock.enabled
+
+        Dock {}
+    }
+
     Backend {}
 
     Connections {
