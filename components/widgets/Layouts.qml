@@ -11,7 +11,7 @@ Item {
     property color colMain: Config.colors.fg
     property color colBg: "transparent"
     property color colBorder: Config.colors.fg
-    property color colText: Config.colors.bg
+    property color colText: Config.colors.fg
     property int slideDuration: Config.appearance.animDuration
     property int fontSize: Config.appearance.fontSize
     property string fontFamily: "FiraCode Nerd Font"
@@ -50,9 +50,9 @@ Item {
             id: layoutRect
 
             anchors.centerIn: parent
-            color: root.colMain
-            width: Math.ceil(layoutText.contentWidth) + 7
-            height: Math.ceil(layoutText.contentHeight) + 3
+            color: Config.colors.extraDark
+            width: Math.ceil(layoutText.contentWidth) + 11
+            height: Math.ceil(layoutText.contentHeight) + 7
             radius: 4
 
             Text {
