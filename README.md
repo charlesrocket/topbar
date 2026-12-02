@@ -13,6 +13,7 @@ An interactive bar and desktop environment for [Quickshell](https://quickshell.o
 * logout panel
 * lock screen
 * wallpapers
+* dock
 * osd
 * power modes
 
