@@ -681,6 +681,13 @@ FloatingWindow {
                                         }
 
                                         SettingRow {
+                                            label: "Rounded corners"
+                                            targetObject: Config.appearance
+                                            targetProperty: "roundedCorners"
+                                            valueType: "bool"
+                                        }
+
+                                        SettingRow {
                                             label: "Corner radius"
                                             targetObject: Config.appearance
                                             targetProperty: "cornerRadius"
