@@ -72,10 +72,7 @@ Singleton {
     property bool fullScreen: ToplevelManager.activeToplevel
                               ? ToplevelManager.activeToplevel.fullscreen :
                                 false
-    readonly property bool hasVisibleWindow: {
-        if (root.ecoMode)
-            return false;
-
+    readonly property bool windowPresent: {
         if (root.isMango) {
             const outputs = MangoIpc.outputs;
             const output = outputs.find(o => o.active);
@@ -86,6 +83,7 @@ Singleton {
         const tls = ToplevelManager.toplevels;
         return !!(tls && tls.values && tls.values.length > 0);
     }
+    readonly property bool hasVisibleWindow: root.windowPresent
     property var barPanels: []
     property var primaryBarPanel: null
     readonly property var activeBarScreen: {
