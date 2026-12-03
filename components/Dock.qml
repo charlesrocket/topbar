@@ -57,13 +57,12 @@ Scope {
             screen: modelData
             color: "transparent"
             focusable: false
-            visible: root.present || dock.opacity > 0
-            implicitHeight: dock.height
-            exclusiveZone: root.present ? win.height + Config.bar.padding : 0
+            visible: root.present || dock.reveal > 0
+            implicitHeight: dock.height + Config.bar.padding
+            exclusiveZone: root.present ? win.height : 0
             WlrLayershell.namespace: "topbar"
             WlrLayershell.layer: WlrLayer.Top
-            margins.bottom: Config.bar.padding
-            BackgroundEffect.blurRegion: root.present ? blur : null
+            BackgroundEffect.blurRegion: visible ? blur : null
 
             mask: Region {
                 item: dock
@@ -87,20 +86,23 @@ Scope {
 
                 readonly property int gap: 6
                 readonly property int iconSize: Config.dock.iconSize
+                property real reveal: root.present ? 1 : 0
 
                 anchors.horizontalCenter: parent.horizontalCenter
                 anchors.bottom: parent.bottom
-                width: row.implicitWidth + gap
+                anchors.bottomMargin: -height + reveal * (height
+                                                          + Config.bar.padding)
+                width: row.implicitWidth + (gap * 2)
                 height: iconSize + gap * 2
                 color: States.ecoMode ? Config.colors.bge : Config.colors.bg
                 //color: Qt.alpha(Config.colors.bg, 0.3)
                 //border.color: Config.colors.border
+                // TODO
                 border.width: 0 //Config.appearance.borderWidth
                 radius: Config.appearance.roundedCorners
                         ? Config.appearance.cornerRadius : 0
-                opacity: root.present ? 1 : 0 // TODO slide
 
-                Behavior on opacity {
+                Behavior on reveal {
                     NumberAnimation {
                         duration: Config.appearance.animDuration
                         easing.type: Easing.OutCubic
