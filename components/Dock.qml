@@ -15,6 +15,36 @@ Scope {
     readonly property bool present: NullspaceIpc.available
                                     && NullspaceIpc.layoutName === "float"
                                     && States.hasVisibleWindow
+    property var entries: []
+    property int nextKey: 0
+
+    function sync() {
+        const live = ToplevelManager.toplevels.values;
+        const added = [];
+        for (const t of live) {
+            if (!entries.some(e => e.toplevel === t))
+                added.push({
+                               key: nextKey++,
+                               toplevel: t
+                           });
+        }
+        if (added.length > 0)
+            entries = entries.concat(added);
+    }
+
+    function drop(key) {
+        entries = entries.filter(e => e.key !== key);
+    }
+
+    Component.onCompleted: sync()
+
+    Connections {
+        function onValuesChanged() {
+            root.sync();
+        }
+
+        target: ToplevelManager.toplevels
+    }
 
     Variants {
         model: Quickshell.screens
@@ -28,14 +58,22 @@ Scope {
             color: "transparent"
             focusable: false
             visible: root.present || dock.opacity > 0
-            implicitWidth: dock.width
             implicitHeight: dock.height
             exclusiveZone: root.present ? win.height + Config.bar.padding : 0
             WlrLayershell.namespace: "topbar"
             WlrLayershell.layer: WlrLayer.Top
-            anchors.bottom: true
             margins.bottom: Config.bar.padding
             BackgroundEffect.blurRegion: root.present ? blur : null
+
+            mask: Region {
+                item: dock
+            }
+
+            anchors {
+                left: true
+                right: true
+                bottom: true
+            }
 
             Region {
                 id: blur
@@ -50,7 +88,9 @@ Scope {
                 readonly property int gap: 6
                 readonly property int iconSize: Config.dock.iconSize
 
-                width: row.implicitWidth + gap * 2
+                anchors.horizontalCenter: parent.horizontalCenter
+                anchors.bottom: parent.bottom
+                width: row.implicitWidth + gap
                 height: iconSize + gap * 2
                 color: States.ecoMode ? Config.colors.bge : Config.colors.bg
                 //color: Qt.alpha(Config.colors.bg, 0.3)
@@ -71,35 +111,70 @@ Scope {
                     id: row
 
                     anchors.centerIn: parent
-                    spacing: dock.gap
+                    spacing: 0
 
                     Repeater {
-                        model: ToplevelManager.toplevels
+                        model: ScriptModel {
+                            values: root.entries
+                        }
 
                         MouseArea {
                             id: item
 
-                            required property Toplevel modelData
-                            readonly property var entry: modelData.appId
+                            required property var modelData
+                            readonly property var toplevel: modelData.toplevel
+                            readonly property bool alive:
+                                ToplevelManager.toplevels.values.includes(
+                                    toplevel)
+                            property string appId: ""
+                            readonly property var entry: appId
                                                          ? DesktopEntries.heuristicLookup(
-                                                               modelData.appId) :
-                                                           null
+                                                               appId) : null
+                            property bool appeared: false
+                            property real shown: (alive && appeared) ? 1 : 0
 
-                            width: dock.iconSize
+                            function maybeDrop() {
+                                if (!alive && shown === 0)
+                                    Qt.callLater(root.drop, modelData.key);
+                            }
+
+                            width: (dock.iconSize + dock.gap) * shown
                             height: dock.iconSize
-                            hoverEnabled: true
+                            hoverEnabled: alive
+                            enabled: alive
                             acceptedButtons: Qt.LeftButton | Qt.MiddleButton
                             cursorShape: Qt.PointingHandCursor
 
-                            onClicked: mouse => {
-                                if (mouse.button === Qt.MiddleButton) {
-                                    modelData.close();
-                                } else if (modelData.activated) {
-                                    modelData.minimized = true;
-                                } else {
-                                    modelData.minimized = false;
-                                    modelData.activate();
+                            Behavior on shown {
+                                NumberAnimation {
+                                    duration: Config.appearance.animDuration
+                                    easing.type: Easing.OutCubic
                                 }
+                            }
+
+                            onShownChanged: maybeDrop()
+                            onAliveChanged: maybeDrop()
+                            Component.onCompleted: appeared = true
+                            onClicked: mouse => {
+                                if (!alive)
+                                    return;
+                                if (mouse.button === Qt.MiddleButton) {
+                                    toplevel.close();
+                                } else if (toplevel.activated) {
+                                    toplevel.minimized = true;
+                                } else {
+                                    toplevel.minimized = false;
+                                    toplevel.activate();
+                                }
+                            }
+
+                            Binding {
+                                target: item
+                                property: "appId"
+                                value: item.toplevel ? item.toplevel.appId : ""
+                                when: item.toplevel !== null && item.toplevel
+                                      !== undefined
+                                restoreMode: Binding.RestoreNone
                             }
 
                             Image {
@@ -108,18 +183,24 @@ Scope {
                                 readonly property real restScale: Math.round(
                                                                       dock.iconSize
                                                                       * 0.90) / dock.iconSize
+                                property real hoverScale: item.containsMouse
+                                                          ? 1 : restScale
 
-                                anchors.fill: parent
+                                anchors.horizontalCenter:
+                                    parent.horizontalCenter
+                                width: dock.iconSize
+                                height: dock.iconSize
                                 asynchronous: true
                                 cache: true
                                 smooth: true
                                 mipmap: true
                                 source: Quickshell.iconPath(item.entry?.icon
-                                                            || item.modelData.appId,
+                                                            || item.appId,
                                                             "application-x-executable")
-                                scale: item.containsMouse ? 1 : restScale
+                                scale: hoverScale * item.shown
+                                opacity: item.shown
 
-                                Behavior on scale {
+                                Behavior on hoverScale {
                                     NumberAnimation {
                                         duration: Config.appearance.animDuration
                                                   / 2
@@ -135,11 +216,12 @@ Scope {
                                 width: 4
                                 height: 3
                                 radius: 1.5
-                                color: item.modelData.minimized
+                                scale: item.shown
+                                color: item.alive && item.toplevel.minimized
                                        ? Config.colors.action :
                                          Config.colors.accent
-                                visible: item.modelData.activated
-                                         || item.modelData.minimized
+                                visible: item.alive && (item.toplevel.activated
+                                                        || item.toplevel.minimized)
                             }
                         }
                     }
