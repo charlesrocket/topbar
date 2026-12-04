@@ -336,7 +336,7 @@ FloatingWindow {
                     visible: false
 
                     Repeater {
-                        model: 10
+                        model: 11
 
                         TabButton {}
                     }
@@ -575,47 +575,53 @@ FloatingWindow {
                                     }
 
                                     ColumnLayout {
-                                        id: generalSection
-
-                                        implicitWidth: parent.width
+                                        width: parent.width
                                         spacing: root.gap
-
-                                        Component.onCompleted: {
-                                            root.validateSection(Config.general,
-                                                                 generalSection,
-                                                                 "Config.general",
-                                                                 -1);
-                                        }
 
                                         SettingLabel {
                                             label: "System"
                                         }
 
-                                        SettingRow {
-                                            label: "Locale"
-                                            targetObject: Config.general
-                                            targetProperty: "locale"
-                                            valueType: "string"
-                                            first: true
-                                            description:
-                                                "Language, country, and character encoding."
-                                        }
+                                        ColumnLayout {
+                                            id: generalSection
 
-                                        SettingRow {
-                                            label: "Wallpaper"
-                                            targetObject: Config.general
-                                            targetProperty: "wallpaper"
-                                            valueType: "path"
-                                        }
+                                            implicitWidth: parent.width
+                                            spacing: root.gap
 
-                                        SettingRow {
-                                            label: "Config watch"
-                                            targetObject: Config.general
-                                            targetProperty: "configWatch"
-                                            valueType: "bool"
-                                            last: true
-                                            description:
-                                                "Automatically save and reload the configuration file."
+                                            Component.onCompleted: {
+                                                root.validateSection(
+                                                            Config.general,
+                                                            generalSection,
+                                                            "Config.general",
+                                                            null);
+                                            }
+
+                                            SettingRow {
+                                                label: "Locale"
+                                                targetObject: Config.general
+                                                targetProperty: "locale"
+                                                valueType: "string"
+                                                first: true
+                                                description:
+                                                    "Language, country, and character encoding."
+                                            }
+
+                                            SettingRow {
+                                                label: "Wallpaper"
+                                                targetObject: Config.general
+                                                targetProperty: "wallpaper"
+                                                valueType: "path"
+                                            }
+
+                                            SettingRow {
+                                                label: "Config watch"
+                                                targetObject: Config.general
+                                                targetProperty: "configWatch"
+                                                valueType: "bool"
+                                                last: true
+                                                description:
+                                                    "Automatically save and reload the configuration file."
+                                            }
                                         }
                                     }
                                 }
@@ -1042,7 +1048,6 @@ FloatingWindow {
                                             targetObject: Config.bar.widgets
                                             targetProperty: "layouts"
                                             valueType: "bool"
-                                            first: true
                                         }
 
                                         SettingRow {
@@ -1480,7 +1485,68 @@ FloatingWindow {
                                     }
 
                                     ColumnLayout {
-                                        id: lockscreenSection
+                                        id: lockscreenWidgetSection
+
+                                        width: lockscreenScroll.scrollView.width
+                                        spacing: root.gap
+
+                                        Component.onCompleted: {
+                                            root.validateSection(
+                                                        Config.lockscreen.widgets,
+                                                        lockscreenWidgetSection,
+                                                        "Config.lockscreen.widgets",
+                                                        null);
+                                        }
+
+                                        SettingRow {
+                                            label: "Buttons"
+                                            targetObject:
+                                                Config.lockscreen.widgets
+                                            targetProperty: "buttons"
+                                            valueType: "bool"
+                                            first: true
+                                        }
+
+                                        SettingRow {
+                                            label: "Clock"
+                                            targetObject:
+                                                Config.lockscreen.widgets
+                                            targetProperty: "clock"
+                                            valueType: "bool"
+                                        }
+
+                                        SettingRow {
+                                            label: "Battery"
+                                            targetObject:
+                                                Config.lockscreen.widgets
+                                            targetProperty: "battery"
+                                            valueType: "bool"
+                                        }
+
+                                        SettingRow {
+                                            label: "Show username"
+                                            targetObject:
+                                                Config.lockscreen.widgets
+                                            targetProperty: "username"
+                                            valueType: "bool"
+                                        }
+
+                                        SettingRow {
+                                            label: "Show icon"
+                                            targetObject:
+                                                Config.lockscreen.widgets
+                                            targetProperty: "icon"
+                                            valueType: "bool"
+                                            last: true
+                                        }
+                                    }
+
+                                    SettingLabel {
+                                        label: "Options"
+                                    }
+
+                                    ColumnLayout {
+                                        id: lockscreenOptionSection
 
                                         width: lockscreenScroll.scrollView.width
                                         spacing: root.gap
@@ -1488,58 +1554,25 @@ FloatingWindow {
                                         Component.onCompleted: {
                                             root.validateSection(
                                                         Config.lockscreen,
-                                                        lockscreenSection,
-                                                        "Config.lockscreen",
+                                                        lockscreenOptionSection,
+                                                        "Config.lockscreen.options",
                                                         null);
                                         }
 
                                         SettingRow {
                                             label: "Wallpaper"
-                                            targetObject: Config.lockscreen
+                                            targetObject:
+                                                Config.lockscreen.options
                                             targetProperty: "wallpaper"
                                             valueType: "path"
                                             first: true
                                         }
 
                                         SettingRow {
-                                            label: "Buttons"
-                                            targetObject: Config.lockscreen
-                                            targetProperty: "buttons"
-                                            valueType: "bool"
-                                        }
-
-                                        SettingRow {
-                                            label: "Clock"
-                                            targetObject: Config.lockscreen
-                                            targetProperty: "clock"
-                                            valueType: "bool"
-                                        }
-
-                                        SettingRow {
-                                            label: "Battery"
-                                            targetObject: Config.lockscreen
-                                            targetProperty: "battery"
-                                            valueType: "bool"
-                                        }
-
-                                        SettingRow {
                                             label: "Shadows"
-                                            targetObject: Config.lockscreen
+                                            targetObject:
+                                                Config.lockscreen.options
                                             targetProperty: "shadows"
-                                            valueType: "bool"
-                                        }
-
-                                        SettingRow {
-                                            label: "Show username"
-                                            targetObject: Config.lockscreen
-                                            targetProperty: "username"
-                                            valueType: "bool"
-                                        }
-
-                                        SettingRow {
-                                            label: "Show icon"
-                                            targetObject: Config.lockscreen
-                                            targetProperty: "icon"
                                             valueType: "bool"
                                             last: true
                                         }

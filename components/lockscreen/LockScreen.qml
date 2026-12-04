@@ -14,8 +14,8 @@ Item {
 
     required property LockContext context
     readonly property string name: States.userName || States.user
-    readonly property bool defaultWallpaper: Config.lockscreen.wallpaper
-                                             === States.defaultWallpaper
+    readonly property bool defaultWallpaper:
+        Config.lockscreen.options.wallpaper === States.defaultWallpaper
 
     opacity: 0
 
@@ -49,7 +49,7 @@ Item {
     }
 
     Image {
-        source: Utils.expandPath(Config.lockscreen.wallpaper)
+        source: Utils.expandPath(Config.lockscreen.options.wallpaper)
         anchors.fill: parent
         fillMode: root.defaultWallpaper ? Image.Pad : Image.PreserveAspectCrop
         layer.enabled: true
@@ -65,7 +65,8 @@ Item {
     Loader {
         id: widgets
 
-        active: Config.lockscreen.clock || Config.lockscreen.battery
+        active: Config.lockscreen.widgets.clock
+                || Config.lockscreen.widgets.battery
         visible: widgets.active
         asynchronous: true
 
@@ -76,7 +77,7 @@ Item {
                 Loader {
                     id: clock
 
-                    active: Config.lockscreen.clock
+                    active: Config.lockscreen.widgets.clock
                     visible: clock.active
                     asynchronous: true
 
@@ -90,8 +91,8 @@ Item {
                         radius: Config.appearance.cornerRadius
 
                         Loader {
-                            active: Config.lockscreen.shadows
-                            visible: Config.lockscreen.shadows
+                            active: Config.lockscreen.options.shadows
+                            visible: Config.lockscreen.options.shadows
                             asynchronous: true
                             anchors.fill: clockContainer
 
@@ -154,7 +155,7 @@ Item {
                 Loader {
                     id: battery
 
-                    active: Config.lockscreen.battery
+                    active: Config.lockscreen.widgets.battery
                             && UPower.displayDevice.ready
                     visible: battery.active
                     asynchronous: true
@@ -169,8 +170,8 @@ Item {
                         radius: Config.appearance.cornerRadius
 
                         Loader {
-                            active: Config.lockscreen.shadows
-                            visible: Config.lockscreen.shadows
+                            active: Config.lockscreen.options.shadows
+                            visible: Config.lockscreen.options.shadows
                             asynchronous: true
                             anchors.fill: battContainer
 
@@ -239,7 +240,7 @@ Item {
     Loader {
         id: buttons
 
-        active: Config.lockscreen.buttons
+        active: Config.lockscreen.widgets.buttons
         visible: buttons.active
         asynchronous: true
 
@@ -252,8 +253,8 @@ Item {
             radius: Config.appearance.cornerRadius
 
             Loader {
-                active: Config.lockscreen.shadows
-                visible: Config.lockscreen.shadows
+                active: Config.lockscreen.options.shadows
+                visible: Config.lockscreen.options.shadows
                 asynchronous: true
                 anchors.fill: buttonsContainer
 
@@ -413,8 +414,8 @@ Item {
         }
 
         Loader {
-            active: Config.lockscreen.icon
-            visible: Config.lockscreen.icon
+            active: Config.lockscreen.widgets.icon
+            visible: Config.lockscreen.widgets.icon
             asynchronous: true
             Layout.alignment: Qt.AlignHCenter
             Layout.preferredWidth: 160
@@ -427,8 +428,8 @@ Item {
         }
 
         Loader {
-            active: Config.lockscreen.username
-            visible: Config.lockscreen.username
+            active: Config.lockscreen.widgets.username
+            visible: Config.lockscreen.widgets.username
             asynchronous: true
             Layout.alignment: Qt.AlignHCenter
             Layout.topMargin: 18
@@ -438,8 +439,8 @@ Item {
                 implicitHeight: usernameRect.implicitHeight
 
                 Loader {
-                    active: Config.lockscreen.shadows
-                    visible: Config.lockscreen.shadows
+                    active: Config.lockscreen.options.shadows
+                    visible: Config.lockscreen.options.shadows
                     asynchronous: true
                     anchors.fill: usernameRect
                     anchors.margins: -10
@@ -486,8 +487,8 @@ Item {
                 Layout.topMargin: 18
 
                 Loader {
-                    active: Config.lockscreen.shadows
-                    visible: Config.lockscreen.shadows
+                    active: Config.lockscreen.options.shadows
+                    visible: Config.lockscreen.options.shadows
                     asynchronous: true
                     anchors.fill: passwordBox
                     anchors.margins: -10

@@ -153,13 +153,17 @@ Singleton {
 
             // lockscreen
             property JsonObject lockscreen: JsonObject {
-                property string wallpaper: States.defaultWallpaper
-                property bool buttons: true
-                property bool clock: true
-                property bool battery: true
-                property bool shadows: true
-                property bool username: true // full name
-                property bool icon: true // user icon
+                property JsonObject options: JsonObject {
+                    property string wallpaper: States.defaultWallpaper
+                    property bool shadows: true
+                }
+                property JsonObject widgets: JsonObject {
+                    property bool buttons: true
+                    property bool clock: true
+                    property bool battery: true
+                    property bool username: true // full name
+                    property bool icon: true // user icon
+                }
             }
 
             // session
