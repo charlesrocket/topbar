@@ -1365,92 +1365,98 @@ FloatingWindow {
                                 id: workspaceScroll
 
                                 ColumnLayout {
-                                    id: workspaceSection
-
                                     width: workspaceScroll.scrollView.width
                                     spacing: root.gap
-
-                                    Component.onCompleted: {
-                                        root.validateSection(Config.workspaces,
-                                                             workspaceSection,
-                                                             "Config.workspaces",
-                                                             null);
-                                    }
 
                                     SettingLabel {
                                         label: "Labels"
                                     }
 
-                                    SettingRow {
-                                        label: "Workspace 1"
-                                        targetObject: Config.workspaces
-                                        targetProperty: "one"
-                                        valueType: "string"
-                                        first: true
-                                    }
+                                    ColumnLayout {
+                                        id: workspaceSection
 
-                                    SettingRow {
-                                        label: "Workspace 2"
-                                        targetObject: Config.workspaces
-                                        targetProperty: "two"
-                                        valueType: "string"
-                                    }
+                                        implicitWidth: workspaceScroll.width
+                                        spacing: root.gap
 
-                                    SettingRow {
-                                        label: "Workspace 3"
-                                        targetObject: Config.workspaces
-                                        targetProperty: "three"
-                                        valueType: "string"
-                                    }
+                                        Component.onCompleted: {
+                                            root.validateSection(
+                                                        Config.workspaces,
+                                                        workspaceSection,
+                                                        "Config.workspaces",
+                                                        null);
+                                        }
 
-                                    SettingRow {
-                                        label: "Workspace 4"
-                                        targetObject: Config.workspaces
-                                        targetProperty: "four"
-                                        valueType: "string"
-                                    }
+                                        SettingRow {
+                                            label: "Workspace 1"
+                                            targetObject: Config.workspaces
+                                            targetProperty: "one"
+                                            valueType: "string"
+                                            first: true
+                                        }
 
-                                    SettingRow {
-                                        label: "Workspace 5"
-                                        targetObject: Config.workspaces
-                                        targetProperty: "five"
-                                        valueType: "string"
-                                    }
+                                        SettingRow {
+                                            label: "Workspace 2"
+                                            targetObject: Config.workspaces
+                                            targetProperty: "two"
+                                            valueType: "string"
+                                        }
 
-                                    SettingRow {
-                                        label: "Workspace 6"
-                                        targetObject: Config.workspaces
-                                        targetProperty: "six"
-                                        valueType: "string"
-                                    }
+                                        SettingRow {
+                                            label: "Workspace 3"
+                                            targetObject: Config.workspaces
+                                            targetProperty: "three"
+                                            valueType: "string"
+                                        }
 
-                                    SettingRow {
-                                        label: "Workspace 7"
-                                        targetObject: Config.workspaces
-                                        targetProperty: "seven"
-                                        valueType: "string"
-                                    }
+                                        SettingRow {
+                                            label: "Workspace 4"
+                                            targetObject: Config.workspaces
+                                            targetProperty: "four"
+                                            valueType: "string"
+                                        }
 
-                                    SettingRow {
-                                        label: "Workspace 8"
-                                        targetObject: Config.workspaces
-                                        targetProperty: "eight"
-                                        valueType: "string"
-                                    }
+                                        SettingRow {
+                                            label: "Workspace 5"
+                                            targetObject: Config.workspaces
+                                            targetProperty: "five"
+                                            valueType: "string"
+                                        }
 
-                                    SettingRow {
-                                        label: "Workspace 9"
-                                        targetObject: Config.workspaces
-                                        targetProperty: "nine"
-                                        valueType: "string"
-                                    }
+                                        SettingRow {
+                                            label: "Workspace 6"
+                                            targetObject: Config.workspaces
+                                            targetProperty: "six"
+                                            valueType: "string"
+                                        }
 
-                                    SettingRow {
-                                        label: "Workspace 0"
-                                        targetObject: Config.workspaces
-                                        targetProperty: "zero"
-                                        valueType: "string"
-                                        last: true
+                                        SettingRow {
+                                            label: "Workspace 7"
+                                            targetObject: Config.workspaces
+                                            targetProperty: "seven"
+                                            valueType: "string"
+                                        }
+
+                                        SettingRow {
+                                            label: "Workspace 8"
+                                            targetObject: Config.workspaces
+                                            targetProperty: "eight"
+                                            valueType: "string"
+                                        }
+
+                                        SettingRow {
+                                            label: "Workspace 9"
+                                            targetObject: Config.workspaces
+                                            targetProperty: "nine"
+                                            valueType: "string"
+                                        }
+
+                                        SettingRow {
+                                            label: "Workspace 0"
+                                            targetObject: Config.workspaces
+                                            targetProperty: "zero"
+                                            valueType: "string"
+                                            last: true
+                                        }
                                     }
                                 }
                             }
@@ -1466,71 +1472,77 @@ FloatingWindow {
                                 id: lockscreenScroll
 
                                 ColumnLayout {
-                                    id: lockscreenSection
-
                                     width: lockscreenScroll.scrollView.width
                                     spacing: root.gap
-
-                                    Component.onCompleted: {
-                                        root.validateSection(Config.lockscreen,
-                                                             lockscreenSection,
-                                                             "Config.lockscreen",
-                                                             null);
-                                    }
 
                                     SettingLabel {
                                         label: "Widgets"
                                     }
 
-                                    SettingRow {
-                                        label: "Wallpaper"
-                                        targetObject: Config.lockscreen
-                                        targetProperty: "wallpaper"
-                                        valueType: "path"
-                                        first: true
-                                    }
+                                    ColumnLayout {
+                                        id: lockscreenSection
 
-                                    SettingRow {
-                                        label: "Buttons"
-                                        targetObject: Config.lockscreen
-                                        targetProperty: "buttons"
-                                        valueType: "bool"
-                                    }
+                                        width: lockscreenScroll.scrollView.width
+                                        spacing: root.gap
 
-                                    SettingRow {
-                                        label: "Clock"
-                                        targetObject: Config.lockscreen
-                                        targetProperty: "clock"
-                                        valueType: "bool"
-                                    }
+                                        Component.onCompleted: {
+                                            root.validateSection(
+                                                        Config.lockscreen,
+                                                        lockscreenSection,
+                                                        "Config.lockscreen",
+                                                        null);
+                                        }
 
-                                    SettingRow {
-                                        label: "Battery"
-                                        targetObject: Config.lockscreen
-                                        targetProperty: "battery"
-                                        valueType: "bool"
-                                    }
+                                        SettingRow {
+                                            label: "Wallpaper"
+                                            targetObject: Config.lockscreen
+                                            targetProperty: "wallpaper"
+                                            valueType: "path"
+                                            first: true
+                                        }
 
-                                    SettingRow {
-                                        label: "Shadows"
-                                        targetObject: Config.lockscreen
-                                        targetProperty: "shadows"
-                                        valueType: "bool"
-                                    }
+                                        SettingRow {
+                                            label: "Buttons"
+                                            targetObject: Config.lockscreen
+                                            targetProperty: "buttons"
+                                            valueType: "bool"
+                                        }
 
-                                    SettingRow {
-                                        label: "Show username"
-                                        targetObject: Config.lockscreen
-                                        targetProperty: "username"
-                                        valueType: "bool"
-                                    }
+                                        SettingRow {
+                                            label: "Clock"
+                                            targetObject: Config.lockscreen
+                                            targetProperty: "clock"
+                                            valueType: "bool"
+                                        }
 
-                                    SettingRow {
-                                        label: "Show icon"
-                                        targetObject: Config.lockscreen
-                                        targetProperty: "icon"
-                                        valueType: "bool"
-                                        last: true
+                                        SettingRow {
+                                            label: "Battery"
+                                            targetObject: Config.lockscreen
+                                            targetProperty: "battery"
+                                            valueType: "bool"
+                                        }
+
+                                        SettingRow {
+                                            label: "Shadows"
+                                            targetObject: Config.lockscreen
+                                            targetProperty: "shadows"
+                                            valueType: "bool"
+                                        }
+
+                                        SettingRow {
+                                            label: "Show username"
+                                            targetObject: Config.lockscreen
+                                            targetProperty: "username"
+                                            valueType: "bool"
+                                        }
+
+                                        SettingRow {
+                                            label: "Show icon"
+                                            targetObject: Config.lockscreen
+                                            targetProperty: "icon"
+                                            valueType: "bool"
+                                            last: true
+                                        }
                                     }
                                 }
                             }
