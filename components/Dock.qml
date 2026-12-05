@@ -96,9 +96,8 @@ Scope {
                 height: iconSize + gap * 2
                 color: States.ecoMode ? Config.colors.bge : Config.colors.bg
                 //color: Qt.alpha(Config.colors.bg, 0.3)
-                //border.color: Config.colors.border
-                // TODO
-                border.width: 0 //Config.appearance.borderWidth
+                border.color: Config.colors.border
+                border.width: Config.appearance.borderWidth
                 radius: Config.appearance.roundedCorners
                         ? Config.appearance.cornerRadius : 0
 

@@ -3,7 +3,7 @@ import QtQuick.Shapes
 
 import qs.core
 
-Shape {
+Item {
     id: root
 
     required property int barWidth
@@ -12,154 +12,172 @@ Shape {
                      ? Config.appearance.borderWidth : 0
     property int cr: Config.appearance.cornerRadius
     property int ramp: cr * 2
+    readonly property real h: sw / 2
+    readonly property real r: Math.max(cr - h, 0)
+    readonly property real rr: ramp + h
+    readonly property real yb: barHeight - h
+    readonly property bool wantOpen: !!States.dropdownOwner
+                                     && States.dropdownOwner.show
+    property real reveal: wantOpen ? 1 : 0
+    readonly property bool hasGeom: States.dropdownWidth > 0
+    readonly property real dw: hasGeom ? Math.round(States.dropdownWidth) : 0
+    readonly property real dh: Math.round(States.dropdownHeight)
+    readonly property real dx: hasGeom ? Math.round(States.dropdownX) :
+                                         Math.round(barWidth / 2)
+    readonly property real xl: dx - ramp            // left ramp start
+    readonly property real xr: dx + dw + ramp       // right ramp start
 
-    preferredRendererType: Shape.CurveRenderer
-    width: barWidth + sw
-    height: barHeight + sw
-    x: -sw / 2
-    y: -sw / 2
+    z: 100
 
-    ShapePath {
-        strokeColor: Config.colors.border
-        strokeWidth: root.sw
-        fillColor: "transparent"
-
-        // top-left corner start
-        startX: root.cr
-        startY: 0
-
-        // top edge
-        PathLine {
-            x: bar.width - root.cr
-            y: 0
+    Behavior on reveal {
+        NumberAnimation {
+            duration: Config.appearance.animDuration / 2
+            easing.type: root.wantOpen ? Easing.OutCubic : Easing.InCubic
         }
+    }
 
-        // top-right corner
-        PathArc {
-            x: bar.width
-            y: root.cr
-            radiusX: root.cr
-            radiusY: root.cr
+    // base
+    Shape {
+        ShapePath {
+            strokeColor: Config.colors.border
+            strokeWidth: root.sw
+            fillColor: "transparent"
+            capStyle: ShapePath.FlatCap
+            startX: root.xl
+            startY: root.yb
+
+            PathLine {
+                x: root.cr
+                y: root.yb
+            }
+
+            PathArc {
+                x: root.h
+                y: root.barHeight - root.cr
+                radiusX: root.r
+                radiusY: root.r
+            }
+
+            PathLine {
+                x: root.h
+                y: root.cr
+            }
+
+            PathArc {
+                x: root.cr
+                y: root.h
+                radiusX: root.r
+                radiusY: root.r
+            }
+
+            PathLine {
+                x: root.barWidth - root.cr
+                y: root.h
+            }
+
+            PathArc {
+                x: root.barWidth - root.h
+                y: root.cr
+                radiusX: root.r
+                radiusY: root.r
+            }
+
+            PathLine {
+                x: root.barWidth - root.h
+                y: root.barHeight - root.cr
+            }
+
+            PathArc {
+                x: root.barWidth - root.cr
+                y: root.yb
+                radiusX: root.r
+                radiusY: root.r
+            }
+
+            PathLine {
+                x: root.xr
+                y: root.yb
+            }
         }
+    }
 
-        // right edge down
-        PathLine {
-            x: bar.width
-            y: bar.height - root.cr
+    // gap
+    Shape {
+        visible: root.reveal < 1
+        opacity: 1 - root.reveal
+
+        ShapePath {
+            strokeColor: Config.colors.border
+            strokeWidth: root.sw
+            fillColor: "transparent"
+            capStyle: ShapePath.FlatCap
+            startX: root.xr
+            startY: root.yb
+
+            PathLine {
+                x: root.xl
+                y: root.yb
+            }
         }
+    }
 
-        // bottom-right corner
-        PathArc {
-            x: bar.width - root.cr
-            y: bar.height
-            radiusX: root.cr
-            radiusY: root.cr
-        }
+    // dropdown outline
+    Shape {
+        visible: root.reveal > 0
+        opacity: root.reveal
 
-        // bottom edge right side, up to dropdown right ramp
-        PathLine {
-            x: States.dropdownRevealed ? States.dropdownX
-                                         + States.dropdownWidth + root.ramp :
-                                         root.cr
-            y: bar.height
-        }
+        ShapePath {
+            strokeColor: Config.colors.border
+            strokeWidth: root.sw
+            fillColor: "transparent"
+            capStyle: ShapePath.FlatCap
+            startX: root.xr
+            startY: root.yb
 
-        // dropdown gap
-        PathMove {
-            x: States.dropdownRevealed ? States.dropdownX
-                                         + States.dropdownWidth + root.ramp :
-                                         root.cr
-            y: bar.height
-        }
+            PathArc {
+                x: root.dx + root.dw - root.h
+                y: root.barHeight + root.ramp
+                radiusX: root.rr
+                radiusY: root.rr
+                direction: PathArc.Counterclockwise
+            }
 
-        // ramp into dropdown right side (curves down and left)
-        PathArc {
-            x: States.dropdownRevealed ? States.dropdownX
-                                         + States.dropdownWidth : root.cr
-            y: States.dropdownRevealed ? bar.height + root.ramp : bar.height
-            radiusX: root.ramp
-            radiusY: root.ramp
-            direction: PathArc.Counterclockwise
-        }
+            PathLine {
+                x: root.dx + root.dw - root.h
+                y: root.barHeight + root.dh - root.cr
+            }
 
-        // dropdown right edge down
-        PathLine {
-            x: States.dropdownRevealed ? States.dropdownX
-                                         + States.dropdownWidth : root.cr
-            y: States.dropdownRevealed ? bar.height + States.dropdownHeight
-                                         - root.cr : bar.height
-        }
+            PathArc {
+                x: root.dx + root.dw - root.cr
+                y: root.barHeight + root.dh - root.h
+                radiusX: root.r
+                radiusY: root.r
+            }
 
-        // dropdown bottom-right corner
-        PathArc {
-            x: States.dropdownRevealed ? States.dropdownX
-                                         + States.dropdownWidth - root.cr :
-                                         root.cr
-            y: States.dropdownRevealed ? bar.height + States.dropdownHeight :
-                                         bar.height
-            radiusX: root.cr
-            radiusY: root.cr
-            direction: PathArc.Clockwise
-        }
+            PathLine {
+                x: root.dx + root.cr
+                y: root.barHeight + root.dh - root.h
+            }
 
-        // dropdown bottom edge
-        PathLine {
-            x: States.dropdownRevealed ? States.dropdownX + root.cr : root.cr
-            y: States.dropdownRevealed ? bar.height + States.dropdownHeight :
-                                         bar.height
-        }
+            PathArc {
+                x: root.dx + root.h
+                y: root.barHeight + root.dh - root.cr
+                radiusX: root.r
+                radiusY: root.r
+            }
 
-        // dropdown bottom-left corner
-        PathArc {
-            x: States.dropdownRevealed ? States.dropdownX : root.cr
-            y: States.dropdownRevealed ? bar.height + States.dropdownHeight
-                                         - root.cr : bar.height
-            radiusX: root.cr
-            radiusY: root.cr
-            direction: PathArc.Clockwise
-        }
+            PathLine {
+                x: root.dx + root.h
+                y: root.barHeight + root.ramp
+            }
 
-        // dropdown left edge up
-        PathLine {
-            x: States.dropdownRevealed ? States.dropdownX : root.cr
-            y: States.dropdownRevealed ? bar.height + root.ramp : bar.height
-        }
-
-        // ramp back to bar bottom (curves up and left)
-        PathArc {
-            x: States.dropdownRevealed ? States.dropdownX - root.ramp : root.cr
-            y: bar.height
-            radiusX: root.ramp
-            radiusY: root.ramp
-            direction: PathArc.Counterclockwise
-        }
-
-        // bottom edge left side
-        PathLine {
-            x: root.cr
-            y: bar.height
-        }
-
-        // bottom-left corner
-        PathArc {
-            x: 0
-            y: bar.height - root.cr
-            radiusX: root.cr
-            radiusY: root.cr
-        }
-
-        // left edge up
-        PathLine {
-            x: 0
-            y: root.cr
-        }
-
-        // top-left corner close
-        PathArc {
-            x: root.cr
-            y: 0
-            radiusX: root.cr
-            radiusY: root.cr
+            PathArc {
+                x: root.xl
+                y: root.yb
+                radiusX: root.rr
+                radiusY: root.rr
+                direction: PathArc.Counterclockwise
+            }
         }
     }
 }

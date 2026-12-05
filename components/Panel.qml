@@ -176,11 +176,6 @@ Variants {
             color: States.ecoMode ? Config.colors.bge : Config.colors.bg
             radius: Config.appearance.cornerRadius
 
-            //Bar.DynamicFrame {
-            //    barWidth: bar.width
-            //    barHeight: bar.height
-            //}
-
             Behavior on y {
                 NumberAnimation {
                     duration: Config.appearance.animDuration * 2
@@ -203,6 +198,11 @@ Variants {
             }
 
             Component.onCompleted: launchSequence.y = 0
+
+            Bar.DynamicFrame {
+                barWidth: bar.width
+                barHeight: bar.height
+            }
 
             // sections
             Loader {

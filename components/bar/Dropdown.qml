@@ -11,26 +11,26 @@ Item {
     property int offset: 0
     required property var boxParent
     default property alias content: contentArea.data
+    readonly property Item barItem: {
+        let it = root.parent;
+        while (it && it.parent && it.parent.parent)
+            it = it.parent;
+        return it;
+    }
 
     onShowChanged: {
         if (show) {
             States.dropdownOwner = root;
 
             let barItem = root.parent;
-
-            while (barItem && barItem.parent && barItem.parent.parent) {
+            while (barItem && barItem.parent && barItem.parent.parent)
                 barItem = barItem.parent;
-            }
 
-            const mapped = root.boxParent.mapToItem(barItem, 0, 0);
-            const centerX = mapped.x - (dropdown.width / 2) + (root.boxParent.width
-                                                               / 2) - Config.bar.padding;
+            const left = root.mapToItem(barItem, dropdown.x, 0).x;
 
-            States.dropdownX = centerX;
-            States.dropdownWidth = dropdown.width + (
-                        Config.appearance.borderWidth * 2);
-            States.dropdownHeight = dropdown.height + (
-                        Config.appearance.borderWidth * 2);
+            States.dropdownX = Math.round(left - Config.bar.padding);
+            States.dropdownWidth = dropdown.width;
+            States.dropdownHeight = dropdown.height;
             States.dropdownY = dropdown.y;
         }
     }
@@ -39,12 +39,9 @@ Item {
         id: dropdown
 
         visible: false
-        width: contentArea.implicitWidth
-        height: contentArea.implicitHeight
-        x: {
-            const mapped = root.boxParent.mapToItem(root.boxParent, 0, 0);
-            return mapped.x + (root.boxParent.width / 2) - (dropdown.width / 2);
-        }
+        width: Math.ceil(contentArea.implicitWidth)
+        height: Math.ceil(contentArea.implicitHeight)
+        x: Math.round(root.boxParent.width / 2 - width / 2)
         y: {
             if (root.offset > 0) {
                 return root.offset;
@@ -173,8 +170,7 @@ Item {
 
             ShapePath {
                 strokeColor: "transparent"
-                strokeWidth: Config.appearance.borderWidth > 0
-                             ? Config.appearance.borderWidth : -1
+                strokeWidth: -1
                 fillColor: States.ecoMode ? Config.colors.bge : Config.colors.bg
                 startX: -(Config.appearance.cornerRadius * 2)
                 startY: 0
