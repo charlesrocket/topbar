@@ -13,7 +13,7 @@ RowLayout {
     required property var targetObject
     required property string targetProperty
     required property string valueType
-    property real descriptionMaxWidth: width * 0.45
+    property real descriptionMaxWidth: Math.max(120, width * 0.45)
     property int rowWidth: 100
     property bool first
     property bool last
@@ -28,17 +28,16 @@ RowLayout {
     signal logoutRequested
 
     function colorToHex(c) {
-        return "#%1%2%3%4".arg(Math.round(c.a * 255).toString(16).padStart(2,
-                                                                           '0')).arg(
-                    Math.round(c.r * 255).toString(16).padStart(2, '0')).arg(Math.round(
-                                                                                 c.g * 255).toString(
-                                                                                 16).padStart(
-                                                                                 2, '0')).arg(
-                    Math.round(c.b * 255).toString(16).padStart(2, '0'));
+        function h(v) {
+            return Math.round(v * 255).toString(16).padStart(2, '0');
+        }
+        return "#" + h(c.a) + h(c.r) + h(c.g) + h(c.b);
     }
 
-    height: description === "" ? 32 : labelColumn.height + 16
     Layout.fillWidth: true
+    Layout.preferredHeight: root.description === "" ? 32 : Math.max(32,
+                                                                    labelColumn.height
+                                                                    + 16)
     spacing: 14
 
     SettingRect {
@@ -60,41 +59,47 @@ RowLayout {
             acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
         }
 
-        RowLayout {
+        Item {
             id: contentRow
+
+            readonly property real gap: 12
 
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter
             anchors.leftMargin: 12
             anchors.rightMargin: 12
-            spacing: 12
+            height: Math.max(32, labelColumn.height)
 
             // label + description
             Item {
                 id: labelColumn
 
-                Layout.alignment: Qt.AlignVCenter
-                Layout.fillHeight: false
-                Layout.preferredWidth: Math.max(labelText.implicitWidth + (
-                                                    root.valueType
-                                                    === "integration"
-                                                    ? statusDot.width + 8 : 0),
-                                                descriptionText.visible
-                                                ? descriptionText.implicitWidth :
-                                                  0)
-                Layout.minimumWidth: 10
-                Layout.maximumWidth: root.descriptionMaxWidth
-                implicitHeight: labelRow.height + (descriptionText.visible
-                                                   ? descriptionText.implicitHeight
-                                                     + 2 : 0)
-                Layout.preferredHeight: implicitHeight
+                readonly property real labelWidth: labelText.implicitWidth + (
+                                                       statusDot.visible
+                                                       ? statusDot.width + 8 :
+                                                         0)
+                readonly property real descWidth: descriptionText.visible
+                                                  ? Math.ceil(
+                                                        descMeasure.contentWidth)
+                                                    + 2 : 0
 
-                Behavior on Layout.preferredWidth {
-                    NumberAnimation {
-                        duration: Config.appearance.animDuration * 2
-                        easing.type: Easing.OutQuint
-                    }
+                anchors.left: parent.left
+                anchors.verticalCenter: parent.verticalCenter
+                width: Math.min(root.descriptionMaxWidth, Math.max(labelWidth,
+                                                                   descWidth))
+                height: labelRow.height + (descriptionText.visible
+                                           ? descriptionText.implicitHeight + 2 :
+                                             0)
+
+                Text {
+                    id: descMeasure
+
+                    visible: false
+                    width: root.descriptionMaxWidth
+                    wrapMode: Text.WordWrap
+                    text: root.description
+                    font: descriptionText.font
                 }
 
                 Item {
@@ -158,10 +163,13 @@ RowLayout {
             Rectangle {
                 id: fillLine
 
-                Layout.fillWidth: true
-                Layout.minimumWidth: 0
-                Layout.alignment: Qt.AlignVCenter
-                implicitHeight: 2
+                anchors.left: labelColumn.right
+                anchors.leftMargin: contentRow.gap
+                anchors.right: controlItem.left
+                anchors.rightMargin: contentRow.gap
+                anchors.verticalCenter: parent.verticalCenter
+                height: 2
+                visible: width > 0
                 color: Config.colors.passive
 
                 Rectangle {
@@ -178,17 +186,29 @@ RowLayout {
             Item {
                 id: controlItem
 
-                Layout.preferredWidth: rowRect.expanded ? rowRect.width / 2 : (
-                                                              root.valueType
-                                                              === "color"
-                                                              || root.valueType
-                                                              === "bool") ? 40 :
-                                                                            root.valueType
-                                                                            === "integration"
-                                                                            ? 110 : root.rowWidth
-                Layout.preferredHeight: 32
+                readonly property real collapsedWidth: root.valueType
+                                                       === "color" ? 40 :
+                                                                     root.valueType
+                                                                     === "bool"
+                                                                     ? 48 : root.valueType
+                                                                       === "integration"
+                                                                       ? 110 : root.rowWidth
+                readonly property real expandedWidth: Math.max(collapsedWidth,
+                                                               Math.min(rowRect.width
+                                                                        / 2, contentRow.width
+                                                                        - labelColumn.width
+                                                                        - contentRow.gap
+                                                                        * 2 - 16))
+                property real targetWidth: rowRect.expanded ? expandedWidth :
+                                                              collapsedWidth
+                property real animatedWidth: targetWidth
 
-                Behavior on Layout.preferredWidth {
+                width: Math.round(animatedWidth)
+                height: 32
+                x: Math.round(contentRow.width - width)
+                anchors.verticalCenter: parent.verticalCenter
+
+                Behavior on animatedWidth {
                     NumberAnimation {
                         duration: Config.appearance.animDuration * 2
                         easing.type: Easing.OutQuint
@@ -527,6 +547,8 @@ RowLayout {
                     visible: root.valueType === "bool"
                     anchors.left: parent.left
                     anchors.verticalCenter: parent.verticalCenter
+                    padding: 0
+                    implicitWidth: 48
                     implicitHeight: 24
                     checked: root.targetObject[root.targetProperty]
 
@@ -563,6 +585,7 @@ RowLayout {
                     onToggled: root.targetObject[root.targetProperty] = checked
                 }
 
+                // integration
                 RowLayout {
                     id: integrationRow
 
@@ -610,6 +633,8 @@ RowLayout {
                         id: integrationSwitch
 
                         Layout.alignment: Qt.AlignVCenter
+                        padding: 0
+                        implicitWidth: 48
                         implicitHeight: 24
                         checked: root.targetObject[root.targetProperty]
 
