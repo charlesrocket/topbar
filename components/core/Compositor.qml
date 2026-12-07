@@ -22,11 +22,13 @@ Item {
     }
 
     function pushRoundedCorners() {
-        NullspaceIpc.setConfig("rounded_corners_enabled",
-                               Config.appearance.roundedCorners ? "true" :
-                                                                  "false");
         NullspaceIpc.setConfig("rounded_corners_radius", String(
                                    Config.appearance.cornerRadius));
+    }
+
+    function pushBorderWidth() {
+        NullspaceIpc.setConfig("window_border_width", String(
+                                   Config.appearance.borderWidth));
     }
 
     function pushBlur() {
@@ -51,6 +53,7 @@ Item {
         root.pushGaps();
         root.pushAnimDuration();
         root.pushRoundedCorners();
+        root.pushBorderWidth();
         root.pushBlur();
         root.pushShadows();
         root.pushWallpaper();
@@ -93,6 +96,11 @@ Item {
         function onCornerRadiusChanged() {
             if (NullspaceIpc.available)
                 root.pushRoundedCorners();
+        }
+
+        function onBorderWidthChanged() {
+            if (NullspaceIpc.available)
+                root.pushBorderWidth();
         }
 
         function onBlurChanged() {
