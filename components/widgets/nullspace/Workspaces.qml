@@ -16,6 +16,7 @@ RowLayout {
     property color colActive: Config.colors.accent
     property color colPassive: Qt.darker(Config.colors.passive, 1.5)
     property color colAction: Config.colors.action
+    property color colUrgent: Config.colors.purple
     required property var names
 
     spacing: 6
@@ -40,10 +41,10 @@ RowLayout {
                                                                && space.active)
                                              ? root.colActive : (space
                                                                  && space.urgent)
-                                               ? Config.colors.purple : (space
-                                                                         && space.clientCount
-                                                                         > 0) ? root.colNormal :
-                                                                                root.colPassive
+                                               ? root.colUrgent : (space
+                                                                   && space.clientCount
+                                                                   > 0) ? root.colNormal :
+                                                                          root.colPassive
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
             leftPadding: 4

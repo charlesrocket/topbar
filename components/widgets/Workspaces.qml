@@ -16,6 +16,7 @@ RowLayout {
     property color colActive: Config.colors.accent
     property color colPassive: Qt.darker(Config.colors.passive, 1.5)
     property color colAction: Config.colors.action
+    property color colUrgent: Config.colors.purple
     required property var names
 
     spacing: 6
@@ -45,7 +46,7 @@ RowLayout {
             color: mouseArea.containsMouse ? root.colAction : windowset.active
                                              ? root.colActive :
                                                windowset.urgent
-                                               ? root.colAction :
+                                               ? root.colUrgent :
                                                  windowset.shouldDisplay
                                                  ? root.colNormal :
                                                    root.colPassive
