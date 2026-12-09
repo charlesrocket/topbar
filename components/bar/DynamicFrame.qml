@@ -27,8 +27,6 @@ Item {
     readonly property real xl: dx - ramp            // left ramp start
     readonly property real xr: dx + dw + ramp       // right ramp start
 
-    z: 100
-
     Behavior on reveal {
         NumberAnimation {
             duration: Config.appearance.animDuration / 2

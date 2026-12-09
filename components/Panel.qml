@@ -199,9 +199,18 @@ Variants {
 
             Component.onCompleted: launchSequence.y = 0
 
-            Bar.DynamicFrame {
-                barWidth: bar.width
-                barHeight: bar.height
+            // dynamic bar border
+            Loader {
+                id: barBorder
+
+                z: 1
+                active: Config.appearance.borderWidth > 0
+                visible: barBorder.active
+
+                sourceComponent: Bar.DynamicFrame {
+                    barWidth: bar.width
+                    barHeight: bar.height
+                }
             }
 
             // sections
