@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.6.1] - 2026-12-09
+
+### Bug Fixes
+
+- Animate icon arrival/departure
+- Slide to reveal
+- Fix missing labels
+- Split `lockscreen` options
+- Rewrite dynamic border
+- Improve row layout
+- Connect border width
+- Use local `colUrgent`
+- Wrap dynamic border
+
 ## [0.6.0] - 2026-12-02
 
 ### Bug Fixes
