@@ -101,7 +101,7 @@ Singleton {
     // disable for now (we are doing this via nullspace)
     property bool blurredBackground: false
     property string defaultWallpaper:
-        "https://codeberg.org/charlesrocket/misc-files/raw/branch/trunk/puffy-red.png"
+        "/usr/local/share/nullspace/wallpapers/warm.png"
     property string osId
     property string osName
     property string osPrettyName

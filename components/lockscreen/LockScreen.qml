@@ -51,7 +51,7 @@ Item {
     Image {
         source: Utils.expandPath(Config.lockscreen.options.wallpaper)
         anchors.fill: parent
-        fillMode: root.defaultWallpaper ? Image.Pad : Image.PreserveAspectCrop
+        fillMode: Image.PreserveAspectCrop
         layer.enabled: true
 
         layer.effect: MultiEffect {
