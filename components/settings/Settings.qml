@@ -32,7 +32,7 @@ FloatingWindow {
     }
 
     minimumSize: Qt.size(980, 640)
-    title: "Settings"
+    title: "Preferences"
     color: "transparent"
 
     onClosed: {

@@ -27,7 +27,7 @@ Scope {
                 console.warn("Launcher disabled");
         }
 
-        function settings() {
+        function preferences() {
             States.settingsPresent = true;
         }
 
