@@ -42,9 +42,13 @@ Item {
     }
 
     function pushWallpaper() {
-        const p = Utils.expandPath(Config.general.wallpaper);
+        let p = Utils.expandPath(Config.general.wallpaper);
+        if (p.startsWith("file://"))
+            p = p.substring("file://".length);
         if (p.startsWith("/"))
             NullspaceIpc.setConfig("wallpaper_path", p);
+        else
+            console.warn("Invalid wallpaper path:", p);
     }
 
     function pushAll() {
