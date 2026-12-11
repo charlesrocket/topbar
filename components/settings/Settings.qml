@@ -215,7 +215,8 @@ FloatingWindow {
 
                                         radius: Config.appearance.cornerRadius
                                         border.width:
-                                            Config.appearance.borderWidth
+                                            Config.appearance.borderWidth > 0
+                                            ? Config.appearance.borderWidth : 1
                                         border.color: Config.colors.accent
                                         color: saveButton.pressed ? Qt.darker(
                                                                         Config.colors.accent,

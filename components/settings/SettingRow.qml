@@ -228,7 +228,7 @@ RowLayout {
                                      "transparent"
                     border.color: colorMouseArea.containsMouse
                                   ? Config.colors.action : Config.colors.border
-                    border.width: Config.appearance.borderWidth
+                    border.width: 1
                     radius: Config.appearance.cornerRadius
 
                     Behavior on border.color {
@@ -277,7 +277,7 @@ RowLayout {
                         color: Config.colors.dark
                         border.color: parent.activeFocus ? Config.colors.action :
                                                            Config.colors.border
-                        border.width: Config.appearance.borderWidth
+                        border.width: 1
                         radius: Config.appearance.cornerRadius
 
                         Behavior on border.color {
@@ -358,7 +358,7 @@ RowLayout {
                             border.color: intSlider.pressed
                                           ? Config.colors.action :
                                             Config.colors.border
-                            border.width: Config.appearance.borderWidth
+                            border.width: 1
 
                             Behavior on border.color {
                                 ColAnim {}
@@ -405,7 +405,7 @@ RowLayout {
                         border.color: pathMouseArea.containsMouse
                                       ? Config.colors.action :
                                         Config.colors.border
-                        border.width: Config.appearance.borderWidth
+                        border.width: 1
                         radius: Config.appearance.cornerRadius
 
                         Behavior on border.color {
@@ -486,7 +486,7 @@ RowLayout {
                         border.color: fontMouseArea.containsMouse
                                       ? Config.colors.action :
                                         Config.colors.border
-                        border.width: Config.appearance.borderWidth
+                        border.width: 1
                         radius: Config.appearance.cornerRadius
 
                         Behavior on border.color {
@@ -609,7 +609,7 @@ RowLayout {
                             border.color: logoutButton.hovered
                                           ? Config.colors.action :
                                             Config.colors.border
-                            border.width: Config.appearance.borderWidth
+                            border.width: 1
                             radius: Config.appearance.cornerRadius
 
                             Behavior on border.color {
