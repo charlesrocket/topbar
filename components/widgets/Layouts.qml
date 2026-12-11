@@ -26,6 +26,19 @@ Item {
                                         })
     readonly property string layoutName: NullspaceIpc.layoutName
     readonly property string icon: layoutIcons[layoutName] ?? ""
+    property bool showA: true
+    property bool crossfadeBusy: false
+    property string pendingIcon: ""
+
+    function startCrossfade(newIcon) {
+        crossfadeBusy = true;
+        if (root.showA)
+            textB.text = newIcon;
+        else
+            textA.text = newIcon;
+        root.showA = !root.showA;
+        crossfadeTimer.restart();
+    }
 
     implicitWidth: layoutContainer.width + (hoverDetector.containsMouse
                                             ? infoContainer.width + 6 : 0)
@@ -35,6 +48,34 @@ Item {
         NumberAnimation {
             duration: root.slideDuration
             easing.type: Easing.OutCubic
+        }
+    }
+
+    onIconChanged: {
+        if (crossfadeBusy) {
+            pendingIcon = root.icon;
+            return;
+        }
+
+        startCrossfade(root.icon);
+    }
+
+    Timer {
+        id: crossfadeTimer
+
+        interval: root.slideDuration + 20
+
+        onTriggered: {
+            if (root.showA)
+                textB.text = "";
+            else
+                textA.text = "";
+            root.crossfadeBusy = false;
+            if (root.pendingIcon !== "") {
+                const p = root.pendingIcon;
+                root.pendingIcon = "";
+                root.startCrossfade(p);
+            }
         }
     }
 
@@ -51,18 +92,57 @@ Item {
 
             anchors.centerIn: parent
             color: Config.colors.extraDark
-            width: Math.ceil(layoutText.contentWidth) + 11
-            height: Math.ceil(layoutText.contentHeight) + 7
+            width: Math.ceil(Math.max(textA.contentWidth, textB.contentWidth))
+                   + 11
+            height: Math.ceil(Math.max(textA.contentHeight,
+                                       textB.contentHeight)) + 7
             radius: 4
 
+            Behavior on width {
+                NumberAnimation {
+                    duration: root.slideDuration
+                    easing.type: Easing.OutCubic
+                }
+            }
+
             Text {
-                id: layoutText
+                id: textA
 
                 anchors.centerIn: parent
-                text: root.icon
                 color: root.colText
+                opacity: root.showA ? 1 : 0
                 horizontalAlignment: Text.AlignHCenter
                 verticalAlignment: Text.AlignVCenter
+
+                Behavior on opacity {
+                    NumberAnimation {
+                        duration: root.slideDuration
+                        easing.type: Easing.OutCubic
+                    }
+                }
+
+                font {
+                    family: "Symbols Nerd Font"
+                    pixelSize: root.fontSize
+                    bold: true
+                }
+            }
+
+            Text {
+                id: textB
+
+                anchors.centerIn: parent
+                color: root.colText
+                opacity: root.showA ? 0 : 1
+                horizontalAlignment: Text.AlignHCenter
+                verticalAlignment: Text.AlignVCenter
+
+                Behavior on opacity {
+                    NumberAnimation {
+                        duration: root.slideDuration
+                        easing.type: Easing.OutCubic
+                    }
+                }
 
                 font {
                     family: "Symbols Nerd Font"
@@ -136,8 +216,6 @@ Item {
         anchors.fill: parent
         hoverEnabled: true
         propagateComposedEvents: true
-
-        //cursorShape: Qt.PointingHandCursor
 
         onPressed: function (mouse) {
             mouse.accepted = false;
