@@ -111,11 +111,8 @@ Item {
         }
 
         Text {
-            id: ecoBtn
-
             text: States.ecoMode ? "󰌪" : "󱋙"
             color: States.ecoMode ? root.colGreen : root.colMain
-            Layout.bottomMargin: 2
 
             Behavior on color {
                 ColAnim {}
@@ -133,11 +130,8 @@ Item {
         }
 
         Text {
-            id: coffeeBtn
-
             text: States.keepAwake ? "󰅶" : "󰾪"
             color: States.keepAwake ? root.colPurple : root.colMain
-            Layout.bottomMargin: 2
 
             Behavior on color {
                 ColAnim {}
@@ -155,11 +149,23 @@ Item {
         }
 
         Text {
-            id: powerBtn
+            text: ""
+            color: root.colMain
 
+            font {
+                family: "Symbols Nerd Font"
+                pixelSize: root.fontSize + 1
+                bold: true
+            }
+
+            TapHandler {
+                onTapped: States.settingsPresent = true
+            }
+        }
+
+        Text {
             text: ""
             color: root.colButton
-            Layout.bottomMargin: 2
 
             font {
                 family: "Symbols Nerd Font"

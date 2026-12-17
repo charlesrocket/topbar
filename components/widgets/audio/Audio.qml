@@ -80,28 +80,26 @@ RowLayout {
 
         IpcHandler {
             function toggleMute(): void {
-            if (speaker.control) {
-                speaker.control.muted = !speaker.control.muted;
-            }
+                if (speaker.control) {
+                    speaker.control.muted = !speaker.control.muted;
+                }
             }
 
-                function volumeUp(): void {
-                                         if (speaker.control) {
-                                             speaker.control.left
-                                             = speaker.control.left + 5;
-                                             speaker.control.right
-                                             = speaker.control.right + 5;
-                                         }
-                                     }
+            function volumeUp(): void {
+                if (speaker.control) {
+                    speaker.control.left = speaker.control.left + 5;
+                    speaker.control.right = speaker.control.right + 5;
+                }
+            }
 
-                function volumeDown(): void {
+            function volumeDown(): void {
                 if (speaker.control) {
                     speaker.control.left = speaker.control.left - 5;
                     speaker.control.right = speaker.control.right - 5;
                 }
-                }
-
-                    target: "audio"
-                }
             }
+
+            target: "audio"
         }
+    }
+}
