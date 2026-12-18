@@ -33,9 +33,8 @@ Singleton {
     readonly property string shell: Quickshell.env("SHELL").split("/").pop(
                                         ).toLowerCase()
     readonly property string home: Quickshell.env("HOME")
-    readonly property string config: Quickshell.env("XDG_CONFIG_HOME")
-                                     + "/topbar" || root.home
-                                     + "/.config/topbar"
+    readonly property string config: (Quickshell.env("XDG_CONFIG_HOME")
+                                      || root.home + "/.config") + "/topbar"
     readonly property bool anyBarVisible: {
         const panels = root.barPanels;
         if (!panels)
