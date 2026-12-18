@@ -115,7 +115,7 @@ Loader {
                                 Layout.fillWidth: true
                                 Layout.preferredHeight: 44
                                 radius: Config.appearance.cornerRadius
-                                color: States.ecoMode ? Theme.bge : Theme.card
+                                color: "transparent"
                                 border.color: Theme.accent
                                 border.width: 1
 
@@ -144,6 +144,7 @@ Loader {
                                             Config.appearance.fontSize + 2
                                         font.bold: false
                                         color: Theme.fg
+                                        placeholderTextColor: Theme.fg
 
                                         background: Item {}
 
@@ -222,7 +223,7 @@ Loader {
                                 }
 
                                 visible: Layout.preferredHeight > 0
-                                color: States.ecoMode ? Theme.bge : Theme.bg
+                                color: "transparent"
                                 radius: Config.appearance.cornerRadius
                                 clip: true
                                 Layout.fillWidth: true

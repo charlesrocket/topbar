@@ -89,7 +89,7 @@ Singleton {
                     property string bgl: "#80ffffff"
                     property string bge: "#c9c9c9"
                     property string fg: "#2b2f36"
-                    property string border: "#aab8b8b8"
+                    property string border: "#805d5d5d"
                     property string passive: "#b0b0b0"
                     property string card: "" // ditto
                     property string action: "#0a8aa0"

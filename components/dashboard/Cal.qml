@@ -23,7 +23,7 @@ Item {
         color: "transparent"
         anchors.centerIn: parent
         radius: Config.appearance.cornerRadius
-        border.color: Theme.passive
+        border.color: Theme.border
         border.width: 1
 
         ColumnLayout {
@@ -58,7 +58,7 @@ Item {
                 implicitHeight: 1
                 Layout.fillWidth: true
                 Layout.topMargin: 4
-                color: Theme.passive
+                color: Theme.border
             }
 
             MonthGrid {

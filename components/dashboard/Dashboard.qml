@@ -65,7 +65,7 @@ Rectangle {
                 Layout.preferredHeight: sysinfo.implicitHeight + 20
                 color: "transparent"
                 border.width: 1
-                border.color: Theme.passive
+                border.color: Theme.border
                 radius: Config.appearance.cornerRadius
 
                 RowLayout {
@@ -222,7 +222,7 @@ Rectangle {
                     height: 280
                     color: "transparent"
                     border.width: 1
-                    border.color: Theme.passive
+                    border.color: Theme.border
                     radius: Config.appearance.cornerRadius
 
                     ColumnLayout {
@@ -313,7 +313,7 @@ Rectangle {
                 Layout.preferredHeight: 320
                 color: "transparent"
                 border.width: 1
-                border.color: Theme.passive
+                border.color: Theme.border
                 radius: Config.appearance.cornerRadius
 
                 Player {
@@ -328,7 +328,7 @@ Rectangle {
                 implicitHeight: 80
                 color: "transparent"
                 border.width: 1
-                border.color: Theme.passive
+                border.color: Theme.border
                 radius: Config.appearance.cornerRadius
 
                 RowLayout {
