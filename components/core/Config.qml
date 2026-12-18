@@ -68,25 +68,41 @@ Singleton {
                 property int animDuration: 250
                 property bool blur: true
                 property bool shadows: true
+                property string theme: "dark" // "dark" | "light"
 
-                // colors
-                property JsonObject colors: JsonObject {
-                    id: colorsObj
-
+                property JsonObject dark: JsonObject {
                     property string bg: "#aa000000"
                     property string bgl: "#80404040"
                     property string bge: "#1a1a1a" // eco mode
                     property string fg: "#b0b4bc"
                     property string border: "#aa4e4e4e"
                     property string passive: "#4e4e4e"
-                    property string dark: Qt.darker(passive, 1.5)
-                    property string extraDark: Qt.darker(dark, 1.2)
+                    property string dark:
+                        ""      // empty (derived from passive)
+                    property string extraDark: "" // empty (derived from dark)
                     property string action: "#0db9d7"
                     property string accent: "#cc0000"
                     property string red: "#cc0000"
                     property string yellow: "#ffd700"
                     property string purple: "#bf00ff"
                     property string green: "#9ece6a"
+                }
+
+                property JsonObject bright: JsonObject {
+                    property string bg: "#aaf5f5f5"
+                    property string bgl: "#80ffffff"
+                    property string bge: "#e6e6e6"
+                    property string fg: "#2b2f36"
+                    property string border: "#aab8b8b8"
+                    property string passive: "#b0b0b0"
+                    property string dark: "" // ditto
+                    property string extraDark: "" // ditto
+                    property string action: "#0a8aa0"
+                    property string accent: "#cc0000"
+                    property string red: "#c62828"
+                    property string yellow: "#b58900"
+                    property string purple: "#8e24aa"
+                    property string green: "#4c8a1f"
                 }
             }
 
