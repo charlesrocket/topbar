@@ -92,8 +92,7 @@ Loader {
                         anchors.top: parent.top
                         height: contentColumn.implicitHeight + 32
                         radius: Config.appearance.cornerRadius * 2
-                        color: States.ecoMode ? Config.colors.bge :
-                                                Config.colors.bg
+                        color: States.ecoMode ? Theme.bge : Theme.bg
 
                         Behavior on height {
                             NumberAnimation {
@@ -116,9 +115,8 @@ Loader {
                                 Layout.fillWidth: true
                                 Layout.preferredHeight: 44
                                 radius: Config.appearance.cornerRadius
-                                color: States.ecoMode ? Config.colors.bge :
-                                                        Config.colors.bgl
-                                border.color: Config.colors.accent
+                                color: States.ecoMode ? Theme.bge : Theme.card
+                                border.color: Theme.accent
                                 border.width: 1
 
                                 RowLayout {
@@ -131,7 +129,7 @@ Loader {
                                         font.pixelSize: 16
                                         font.family: "Symbols Nerd Font"
                                         Layout.leftMargin: 6
-                                        color: Config.colors.fg
+                                        color: Theme.fg
                                     }
 
                                     TextField {
@@ -145,7 +143,7 @@ Loader {
                                         font.pixelSize:
                                             Config.appearance.fontSize + 2
                                         font.bold: false
-                                        color: Config.colors.fg
+                                        color: Theme.fg
 
                                         background: Item {}
 
@@ -183,8 +181,7 @@ Loader {
                                         Layout.preferredHeight: 24
                                         radius: 12
                                         color: clearButton.containsMouse
-                                               ? Config.colors.accent :
-                                                 Config.colors.passive
+                                               ? Theme.accent : Theme.passive
 
                                         Text {
                                             anchors.centerIn: parent
@@ -192,7 +189,7 @@ Loader {
                                             font.pixelSize: 14
                                             font.bold: true
                                             font.family: "Symbols Nerd Font"
-                                            color: Config.colors.fg
+                                            color: Theme.fg
                                         }
 
                                         MouseArea {
@@ -225,8 +222,7 @@ Loader {
                                 }
 
                                 visible: Layout.preferredHeight > 0
-                                color: States.ecoMode ? Config.colors.bge :
-                                                        Config.colors.bgl
+                                color: States.ecoMode ? Theme.bge : Theme.bg
                                 radius: Config.appearance.cornerRadius
                                 clip: true
                                 Layout.fillWidth: true
@@ -301,7 +297,7 @@ Loader {
                                     highlightMoveDuration: 0
 
                                     highlight: Rectangle {
-                                        color: Config.colors.accent
+                                        color: Theme.accent
                                         radius: 6
                                         opacity: 0.4
                                     }
@@ -321,7 +317,7 @@ Loader {
                                         border.width:
                                             delegateMouseArea.containsMouse ? 2 :
                                                                               0
-                                        border.color: Config.colors.accent
+                                        border.color: Theme.accent
                                         radius: Config.appearance.cornerRadius
 
                                         MouseArea {
@@ -374,7 +370,7 @@ Loader {
                                                     anchors.fill: parent
                                                     visible: appIcon.status
                                                              !== Image.Ready
-                                                    color: Config.colors.accent
+                                                    color: Theme.accent
                                                     radius: Config.appearance.cornerRadius
 
                                                     Text {
@@ -387,7 +383,7 @@ Loader {
                                                         font.bold: true
                                                         font.family:
                                                             Config.appearance.fontFamily
-                                                        color: Config.colors.fg
+                                                        color: Theme.fg
                                                     }
                                                 }
                                             }
@@ -406,7 +402,7 @@ Loader {
                                                     font.bold: true
                                                     font.family:
                                                         Config.appearance.fontFamily
-                                                    color: Config.colors.fg
+                                                    color: Theme.fg
                                                     elide: Text.ElideRight
                                                     wrapMode: Text.NoWrap
                                                 }
@@ -421,7 +417,7 @@ Loader {
                                                     font.bold: true
                                                     font.family:
                                                         Config.appearance.fontFamily
-                                                    color: Config.colors.fg
+                                                    color: Theme.fg
                                                     elide: Text.ElideRight
                                                     opacity: 0.7
                                                     wrapMode: Text.NoWrap

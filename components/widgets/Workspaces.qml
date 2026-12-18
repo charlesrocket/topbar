@@ -12,11 +12,11 @@ RowLayout {
     property int animDuration: Config.appearance.animDuration
     property int fontSize: Config.appearance.fontSize
     property string fontFamily: "Symbols Nerd Font"
-    property color colNormal: Config.colors.fg
-    property color colActive: Config.colors.accent
-    property color colPassive: Qt.darker(Config.colors.passive, 1.5)
-    property color colAction: Config.colors.action
-    property color colUrgent: Config.colors.purple
+    property color colNormal: Theme.fg
+    property color colActive: Theme.accent
+    property color colPassive: Qt.darker(Theme.passive, 1.5)
+    property color colAction: Theme.action
+    property color colUrgent: Theme.purple
     required property var names
 
     spacing: 6

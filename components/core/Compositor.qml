@@ -51,6 +51,7 @@ Item {
             console.warn("Invalid wallpaper path:", p);
     }
 
+    // TODO push decoration colors
     function pushAll() {
         if (!NullspaceIpc.available)
             return;

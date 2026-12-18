@@ -70,7 +70,7 @@ FloatingWindow {
 
     Rectangle {
         anchors.fill: parent
-        color: Config.colors.bge
+        color: Theme.bge
         radius: Config.appearance.cornerRadius
 
         MouseArea {
@@ -99,7 +99,7 @@ FloatingWindow {
                         anchors.fill: parent
 
                         Rectangle {
-                            color: Qt.darker(Config.colors.extraDark, 1.1)
+                            color: Theme.card
                             Layout.fillHeight: true
                             Layout.fillWidth: true
                             radius: Config.appearance.cornerRadius
@@ -117,7 +117,7 @@ FloatingWindow {
                                     Text {
                                         id: header
 
-                                        color: Config.colors.fg
+                                        color: Theme.fg
                                         font.family:
                                             Config.appearance.fontFamily
                                         font.pixelSize: 20
@@ -156,10 +156,12 @@ FloatingWindow {
                                         background: Rectangle {
                                             radius: Config.appearance.cornerRadius
                                             color: tabButton.checked
-                                                   ? Config.colors.accent : (
+                                                   ? Theme.accent : (
                                                          tabButton.hovered
-                                                         ? Qt.rgba(1, 1, 1,
-                                                                   0.05) : "transparent")
+                                                         ? Qt.rgba(Theme.fg.r,
+                                                                   Theme.fg.g,
+                                                                   Theme.fg.b,
+                                                                   0.08) : "transparent")
 
                                             Behavior on color {
                                                 ColAnim {}
@@ -173,8 +175,7 @@ FloatingWindow {
                                                 Config.appearance.fontSize
                                             font.bold: tabButton.checked
                                             color: tabButton.checked
-                                                   ? Config.colors.bge :
-                                                     Config.colors.fg
+                                                   ? Theme.bge : Theme.fg
                                             leftPadding: 12
                                             verticalAlignment: Text.AlignVCenter
                                             horizontalAlignment: Text.AlignLeft
@@ -195,7 +196,7 @@ FloatingWindow {
                                     Layout.topMargin: 4
                                     Layout.bottomMargin: 2
                                     text: "DONE"
-                                    color: Config.colors.green
+                                    color: Theme.green
                                     font.family: Config.appearance.fontFamily
                                     font.pixelSize: Config.appearance.fontSize
                                                     - 2
@@ -217,11 +218,11 @@ FloatingWindow {
                                         border.width:
                                             Config.appearance.borderWidth > 0
                                             ? Config.appearance.borderWidth : 1
-                                        border.color: Config.colors.accent
+                                        border.color: Theme.accent
                                         color: saveButton.pressed ? Qt.darker(
-                                                                        Config.colors.accent,
+                                                                        Theme.accent,
                                                                         1.2) : (saveButton.hovered
-                                                                                ? Config.colors.accent :
+                                                                                ? Theme.accent :
                                                                                   "transparent")
 
                                         Behavior on border.color {
@@ -242,7 +243,7 @@ FloatingWindow {
                                             ColorAnimation {
                                                 target: saveRectangle
                                                 property: "border.color"
-                                                to: Config.colors.green
+                                                to: Theme.green
                                                 duration: Config.appearance.animDuration
                                             }
 
@@ -262,7 +263,7 @@ FloatingWindow {
                                                 ColorAnimation {
                                                     target: saveRectangle
                                                     property: "border.color"
-                                                    to: Config.colors.accent
+                                                    to: Theme.accent
                                                     duration: Config.appearance.animDuration
                                                 }
 
@@ -283,7 +284,7 @@ FloatingWindow {
                                             ColorAnimation {
                                                 target: saveRectangle
                                                 property: "border.color"
-                                                to: Config.colors.red
+                                                to: Theme.red
                                                 duration: Config.appearance.animDuration
                                                           / 2
                                             }
@@ -291,7 +292,7 @@ FloatingWindow {
                                             ColorAnimation {
                                                 target: saveRectangle
                                                 property: "border.color"
-                                                to: Config.colors.accent
+                                                to: Theme.accent
                                                 duration: Config.appearance.animDuration
                                                           / 2
                                             }
@@ -304,7 +305,7 @@ FloatingWindow {
                                         font.pixelSize:
                                             Config.appearance.fontSize
                                         font.bold: true
-                                        color: Config.colors.fg
+                                        color: Theme.fg
                                         horizontalAlignment: Text.AlignHCenter
                                         verticalAlignment: Text.AlignVCenter
                                     }
@@ -376,9 +377,7 @@ FloatingWindow {
 
                                     ColumnLayout {
                                         Rectangle {
-                                            color: Qt.darker(
-                                                       Config.colors.extraDark,
-                                                       1.1)
+                                            color: Theme.card
                                             Layout.fillWidth: true
                                             implicitHeight: 100
                                             radius: Config.appearance.cornerRadius
@@ -406,7 +405,7 @@ FloatingWindow {
                                                     var h = height;
 
                                                     ctx.fillStyle
-                                                            = Config.colors.accent;
+                                                            = Theme.accent;
 
                                                     for (var i = 0; i
                                                          < starts.length; i++) {
@@ -434,7 +433,7 @@ FloatingWindow {
                                                         stripes.requestPaint();
                                                     }
 
-                                                    target: Config.colors
+                                                    target: Theme
                                                 }
                                             }
 
@@ -515,7 +514,7 @@ FloatingWindow {
                                                         text: "EDIT"
                                                         horizontalAlignment:
                                                             Text.AlignHCenter
-                                                        color: Config.colors.fg
+                                                        color: "white"
                                                         font.family:
                                                             "Hack Nerd Font"
                                                         font.pixelSize: 10
@@ -540,7 +539,7 @@ FloatingWindow {
                                                         Layout.fillHeight: true
 
                                                         Text {
-                                                            color: Config.colors.fg
+                                                            color: Theme.fg
                                                             font.pixelSize:
                                                                 root.fontSize
                                                                 * 1.8
@@ -557,7 +556,7 @@ FloatingWindow {
 
                                                     RowLayout {
                                                         Text {
-                                                            color: Config.colors.fg
+                                                            color: Theme.fg
                                                             font.family:
                                                                 Config.appearance.fontFamily
                                                             font.pixelSize:
@@ -643,6 +642,12 @@ FloatingWindow {
                                     spacing: root.gap
 
                                     SettingLabel {
+                                        label: "Theme"
+                                    }
+
+                                    ThemeRow {}
+
+                                    SettingLabel {
                                         label: "Geometry"
                                     }
 
@@ -656,7 +661,7 @@ FloatingWindow {
                                             root.validateSection(
                                                         Config.appearance,
                                                         appearanceSection,
-                                                        "Config.appearance", 1);
+                                                        "Config.appearance", 3);
                                         }
 
                                         SettingRow {
@@ -731,7 +736,8 @@ FloatingWindow {
                                     }
 
                                     SettingLabel {
-                                        label: "Colors"
+                                        label: Theme.isDark ? "Colors (dark)" :
+                                                              "Colors (bright)"
                                     }
 
                                     ColumnLayout {
@@ -741,15 +747,15 @@ FloatingWindow {
                                         spacing: root.gap
 
                                         Component.onCompleted: {
-                                            root.validateSection(Config.colors,
+                                            root.validateSection(Theme.palette,
                                                                  colorsSection,
-                                                                 "Config.colors",
+                                                                 "Theme.palette",
                                                                  null);
                                         }
 
                                         SettingRow {
                                             label: "Background"
-                                            targetObject: Config.colors
+                                            targetObject: Theme.palette
                                             targetProperty: "bg"
                                             valueType: "color"
                                             first: true
@@ -757,91 +763,84 @@ FloatingWindow {
 
                                         SettingRow {
                                             label: "Background eco"
-                                            targetObject: Config.colors
+                                            targetObject: Theme.palette
                                             targetProperty: "bge"
                                             valueType: "color"
                                         }
 
                                         SettingRow {
                                             label: "Background light"
-                                            targetObject: Config.colors
+                                            targetObject: Theme.palette
                                             targetProperty: "bgl"
                                             valueType: "color"
                                         }
 
                                         SettingRow {
                                             label: "Foreground"
-                                            targetObject: Config.colors
+                                            targetObject: Theme.palette
                                             targetProperty: "fg"
                                             valueType: "color"
                                         }
 
                                         SettingRow {
                                             label: "Border"
-                                            targetObject: Config.colors
+                                            targetObject: Theme.palette
                                             targetProperty: "border"
                                             valueType: "color"
                                         }
 
                                         SettingRow {
                                             label: "Passive"
-                                            targetObject: Config.colors
+                                            targetObject: Theme.palette
                                             targetProperty: "passive"
                                             valueType: "color"
                                         }
 
                                         SettingRow {
-                                            label: "Dark"
-                                            targetObject: Config.colors
-                                            targetProperty: "dark"
-                                            valueType: "color"
-                                        }
-
-                                        SettingRow {
-                                            label: "Extra Dark"
-                                            targetObject: Config.colors
-                                            targetProperty: "extraDark"
+                                            label: "Card"
+                                            targetObject: Theme.palette
+                                            targetProperty: "card"
                                             valueType: "color"
                                         }
 
                                         SettingRow {
                                             label: "Action"
-                                            targetObject: Config.colors
+                                            targetObject: Theme.palette
                                             targetProperty: "action"
                                             valueType: "color"
                                         }
 
                                         SettingRow {
                                             label: "Accent"
-                                            targetObject: Config.colors
+                                            targetObject: Theme.palette
                                             targetProperty: "accent"
                                             valueType: "color"
                                         }
 
                                         SettingRow {
                                             label: "Red"
-                                            targetObject: Config.colors
+                                            targetObject: Theme.palette
                                             targetProperty: "red"
                                             valueType: "color"
                                         }
 
                                         SettingRow {
                                             label: "Yellow"
-                                            targetObject: Config.colors
+                                            targetObject: Theme.palette
                                             targetProperty: "yellow"
                                             valueType: "color"
                                         }
 
                                         SettingRow {
                                             label: "Purple"
-                                            targetObject: Config.colors
+                                            targetObject: Theme.palette
                                             targetProperty: "purple"
                                             valueType: "color"
                                         }
 
                                         SettingRow {
                                             label: "Green"
-                                            targetObject: Config.colors
+                                            targetObject: Theme.palette
                                             targetProperty: "green"
                                             valueType: "color"
                                             last: true
@@ -1554,7 +1553,7 @@ FloatingWindow {
 
                                         Component.onCompleted: {
                                             root.validateSection(
-                                                        Config.lockscreen,
+                                                        Config.lockscreen.options,
                                                         lockscreenOptionSection,
                                                         "Config.lockscreen.options",
                                                         null);
@@ -1596,7 +1595,7 @@ FloatingWindow {
                                     spacing: root.gap
 
                                     SettingLabel {
-                                        label: "Theme"
+                                        label: "Colors"
                                     }
 
                                     ColumnLayout {
@@ -1840,6 +1839,94 @@ FloatingWindow {
         Layout.bottomMargin: 6
         font.pixelSize: Config.appearance.fontSize + 4
         font.bold: true
-        color: Config.colors.fg
+        color: Theme.fg
+    }
+    component ThemeRow: Rectangle {
+        Layout.fillWidth: true
+        implicitHeight: 52
+        radius: Config.appearance.cornerRadius
+        color: Theme.card
+
+        Item {
+            id: contentRow
+
+            anchors.fill: parent
+            anchors.leftMargin: 12
+            anchors.rightMargin: 12
+
+            ColumnLayout {
+                anchors.left: parent.left
+                anchors.right: buttonRow.left
+                anchors.rightMargin: 8
+                anchors.verticalCenter: parent.verticalCenter
+                spacing: 4
+
+                Text {
+                    Layout.fillWidth: true
+                    text: "Mode"
+                    color: Theme.fg
+                    font.family: Config.appearance.fontFamily
+                    font.pixelSize: Config.appearance.fontSize + 1
+                }
+
+                Text {
+                    Layout.fillWidth: true
+                    wrapMode: Text.WordWrap
+                    text: "Switch between dark and bright palettes."
+                    color: Theme.fg
+                    font.family: Config.appearance.fontFamily
+                    font.pixelSize: Config.appearance.fontSize - 1
+                }
+            }
+
+            Row {
+                id: buttonRow
+
+                anchors.right: parent.right
+                anchors.verticalCenter: parent.verticalCenter
+                spacing: 8
+
+                Repeater {
+                    model: ["dark", "bright"]
+
+                    delegate: Button {
+                        id: modeButton
+
+                        required property string modelData
+                        readonly property bool current: Theme.mode === modelData
+
+                        width: 90
+                        height: 30
+
+                        background: Rectangle {
+                            radius: Config.appearance.cornerRadius
+                            border.width: 1
+                            border.color: Theme.accent
+                            color: modeButton.current ? Theme.accent : (
+                                                            modeButton.hovered
+                                                            ? Qt.rgba(Theme.fg.r,
+                                                                      Theme.fg.g,
+                                                                      Theme.fg.b,
+                                                                      0.08) : "transparent")
+
+                            Behavior on color {
+                                ColAnim {}
+                            }
+                        }
+                        contentItem: Text {
+                            text: modeButton.modelData.charAt(0).toUpperCase()
+                                  + modeButton.modelData.slice(1)
+                            color: modeButton.current ? Theme.bge : Theme.fg
+                            font.family: Config.appearance.fontFamily
+                            font.pixelSize: Config.appearance.fontSize
+                            horizontalAlignment: Text.AlignHCenter
+                            verticalAlignment: Text.AlignVCenter
+                        }
+
+                        onClicked: Config.appearance.theme = modelData
+                    }
+                }
+            }
+        }
     }
 }

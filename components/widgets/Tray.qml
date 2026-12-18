@@ -8,14 +8,14 @@ import qs.core
 Item {
     id: root
 
-    property color iconColor: Config.colors.fg
+    property color iconColor: Theme.fg
     property int iconSize: Config.appearance.fontSize
 
     implicitWidth: row.width + 10
     implicitHeight: iconSize + 4
 
     Rectangle {
-        color: Config.colors.extraDark
+        color: Theme.card
         anchors.centerIn: parent
         width: parent.width
         height: parent.height

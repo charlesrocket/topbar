@@ -8,11 +8,11 @@ import qs.core
 Item {
     id: root
 
-    property color colMain: Config.colors.fg
-    property color colCharging: Config.colors.yellow
-    property color colGood: Config.colors.green
-    property color colBad: Config.colors.red
-    property color colBg: Config.colors.dark
+    property color colMain: Theme.fg
+    property color colCharging: Theme.yellow
+    property color colGood: Theme.green
+    property color colBad: Theme.red
+    property color colBg: Theme.card
     property int slideDuration: Config.appearance.animDuration
     property int fontSize: Config.appearance.fontSize
     property var fontFamily: "Hack Nerd Font"

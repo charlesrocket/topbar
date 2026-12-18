@@ -17,7 +17,7 @@ ColumnLayout {
         Layout.alignment: Qt.AlignHCenter
 
         Text {
-            color: Config.colors.fg
+            color: Theme.fg
             font.family: Config.appearance.fontFamily
             font.pixelSize: Config.appearance.fontSize * 2
             font.bold: true
@@ -30,7 +30,7 @@ ColumnLayout {
 
         Rectangle {
             border.width: 1
-            border.color: Config.colors.passive
+            border.color: Theme.passive
             color: "transparent"
             implicitWidth: versionString.width + 12
             implicitHeight: versionString.height + 6
@@ -44,7 +44,7 @@ ColumnLayout {
                 font.family: Config.appearance.fontFamily
                 font.pixelSize: Config.appearance.fontSize
                 font.bold: false
-                color: Config.colors.fg
+                color: Theme.fg
                 readOnly: true
                 selectByMouse: true
             }
@@ -55,7 +55,7 @@ ColumnLayout {
         Layout.alignment: Qt.AlignHCenter
 
         Text {
-            color: Config.colors.fg
+            color: Theme.fg
             verticalAlignment: Qt.AlignVCenter
             visible: Version.distributor != "Unset"
             font.family: Config.appearance.fontFamily
@@ -70,7 +70,7 @@ ColumnLayout {
         Layout.alignment: Qt.AlignHCenter
 
         Text {
-            color: Config.colors.fg
+            color: Theme.fg
             font.family: Config.appearance.fontFamily
             font.pixelSize: Config.appearance.fontSize - 1
             font.bold: false
@@ -88,7 +88,7 @@ ColumnLayout {
         }
 
         Text {
-            color: Config.colors.fg
+            color: Theme.fg
             font.family: Config.appearance.fontFamily
             font.pixelSize: Config.appearance.fontSize - 1
             font.bold: false
@@ -106,7 +106,7 @@ ColumnLayout {
         }
 
         Text {
-            color: Config.colors.fg
+            color: Theme.fg
             font.family: Config.appearance.fontFamily
             font.pixelSize: Config.appearance.fontSize - 1
             font.bold: false

@@ -8,8 +8,8 @@ Rectangle {
     id: root
 
     property string fontFamily: "SpaceMono Nerd Font"
-    property color colMain: Config.colors.fg
-    property color colBorder: Qt.darker(Config.colors.accent, 1.5)
+    property color colMain: Theme.fg
+    property color colBorder: Qt.darker(Theme.accent, 1.5)
     property color colBackground: "transparent"
     readonly property string currentLayout: {
         switch (States.desktop) {

@@ -49,7 +49,7 @@ Scope {
 
                 anchors.fill: parent
                 radius: height / 2
-                color: Config.colors.bg
+                color: Theme.bg
 
                 RowLayout {
                     spacing: 8
@@ -62,7 +62,7 @@ Scope {
 
                     Text {
                         text: root.icon
-                        color: root.muted ? Config.colors.red : Config.colors.fg
+                        color: root.muted ? Theme.red : Theme.fg
                         font.family: "Symbols Nerd Font"
                         font.pixelSize: 24
                         font.bold: true
@@ -73,11 +73,10 @@ Scope {
                         Layout.fillWidth: true
                         implicitHeight: 10
                         radius: 20
-                        color: Config.colors.passive
+                        color: Theme.passive
 
                         Rectangle {
-                            color: root.muted ? Config.colors.red :
-                                                Config.colors.fg
+                            color: root.muted ? Theme.red : Theme.fg
                             width: parent.width * (root.value / 100.0)
                             radius: parent.radius
 

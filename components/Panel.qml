@@ -173,7 +173,7 @@ Variants {
             implicitWidth: root.screen.width - Config.bar.padding * 2
             implicitHeight: Config.bar.height
             height: Config.bar.height
-            color: States.ecoMode ? Config.colors.bge : Config.colors.bg
+            color: States.ecoMode ? Theme.bge : Theme.bg
             radius: Config.appearance.cornerRadius
 
             Behavior on y {

@@ -17,22 +17,18 @@ Singleton {
     property color bge: palette.bge
     property color fg: palette.fg
     property color border: palette.border
-    property color passive: palette.passive
     property color action: palette.action
     property color accent: palette.accent
     property color red: palette.red
     property color yellow: palette.yellow
     property color purple: palette.purple
     property color green: palette.green
-    property color dark: palette.dark !== "" ? palette.dark : isDark ? Qt.darker(
-                                                                           palette.passive,
-                                                                           1.5) : Qt.lighter(
-                                                                           palette.passive,
-                                                                           1.3)
-    property color extraDark: palette.extraDark !== "" ? palette.extraDark :
-                                                         isDark ? Qt.darker(dark,
-                                                                            1.2) : Qt.lighter(
-                                                                      dark, 1.1)
+    readonly property color passive: Qt.color(palette.passive)
+    readonly property color card: palette.card !== "" && palette.card
+                                  !== undefined ? Qt.color(palette.card) : (
+                                                      isDark ? Qt.lighter(bge,
+                                                                          1.5) : Qt.darker(
+                                                                   bge, 1.09))
 
     function set(name) {
         Config.appearance.theme = name === "bright" ? "bright" : "dark";

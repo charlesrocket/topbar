@@ -31,15 +31,15 @@ Rectangle {
     readonly property bool hasAppIcon: ready && notification.appIcon !== ""
     readonly property color urgencyColor: {
         if (!ready)
-            return Config.colors.border;
+            return Theme.border;
 
         switch (notification.urgency) {
         case NotificationUrgency.Critical:
-            return Config.colors.red;
+            return Theme.red;
         case NotificationUrgency.Low:
-            return Config.colors.passive;
+            return Theme.passive;
         default:
-            return Config.colors.fg;
+            return Theme.fg;
         }
     }
     property var pendingAction: null
@@ -84,9 +84,9 @@ Rectangle {
     implicitWidth: Config.notifications.width
     implicitHeight: bodyRow.implicitHeight + (bodyRow.anchors.margins * 2)
     radius: Config.appearance.cornerRadius
-    color: States.ecoMode ? Config.colors.bge : Config.colors.bg
+    color: States.ecoMode ? Theme.bge : Theme.bg
     border.width: Config.appearance.borderWidth
-    border.color: Config.colors.border
+    border.color: Theme.border
 
     transform: Translate {
         id: slide
@@ -161,9 +161,9 @@ Rectangle {
         opacity: 0
         implicitWidth: closeButton.implicitWidth + 12
         implicitHeight: closeButton.implicitHeight + 6
-        color: Config.colors.bge
+        color: Theme.bge
         border.width: 1
-        border.color: Config.colors.accent
+        border.color: Theme.accent
         radius: Config.appearance.cornerRadius
         z: 1
 
@@ -191,7 +191,7 @@ Rectangle {
             id: closeButton
 
             text: ""
-            color: Qt.darker(Config.colors.fg, 1.3)
+            color: Qt.darker(Theme.fg, 1.3)
             font.pixelSize: 16
             font.bold: false
             font.family: "Symbols Nerd Font"
@@ -259,7 +259,7 @@ Rectangle {
                                         === "notify-send" ? "" :
                                                             root.notification.appName) :
                                        ""
-                    color: Qt.darker(Config.colors.fg, 1.3)
+                    color: Qt.darker(Theme.fg, 1.3)
                     font.pixelSize: 14
                     font.family: root.fontFamily
                     font.weight: Font.Light
@@ -272,7 +272,7 @@ Rectangle {
             // summary / title
             Text {
                 text: root.ready ? root.notification.summary : ""
-                color: Config.colors.fg
+                color: Theme.fg
                 font.pixelSize: 14
                 font.family: root.fontFamily
                 font.weight: Font.Medium
@@ -291,7 +291,7 @@ Rectangle {
 
                 Text {
                     text: root.ready ? root.notification.body : ""
-                    color: Config.colors.fg
+                    color: Theme.fg
                     font.pixelSize: 13
                     font.family: root.fontFamily
                     wrapMode: Text.WordWrap
@@ -333,8 +333,8 @@ Rectangle {
                         implicitHeight: label.implicitHeight + 10
                         radius: Config.appearance.cornerRadius
                         color: "transparent"
-                        border.color: buttonArea.containsMouse
-                                      ? Config.colors.action : Config.colors.fg
+                        border.color: buttonArea.containsMouse ? Theme.action :
+                                                                 Theme.fg
                         border.width: 1
 
                         Behavior on border.color {
@@ -346,7 +346,7 @@ Rectangle {
 
                             anchors.centerIn: parent
                             text: parent.modelData.text
-                            color: Config.colors.fg
+                            color: Theme.fg
                             font.pixelSize: 14
                             font.family: root.fontFamily
                             font.bold: false

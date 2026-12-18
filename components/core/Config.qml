@@ -22,7 +22,6 @@ Singleton {
     property alias session: settings.session
     property alias workspaces: settings.workspaces
     property alias appearance: settings.appearance
-    property alias colors: colorsObj
 
     signal saveFailed
     signal saveSucceeded
@@ -68,7 +67,7 @@ Singleton {
                 property int animDuration: 250
                 property bool blur: true
                 property bool shadows: true
-                property string theme: "dark" // "dark" | "light"
+                property string theme: "dark" // "light" | "dark"
 
                 property JsonObject dark: JsonObject {
                     property string bg: "#aa000000"
@@ -77,9 +76,7 @@ Singleton {
                     property string fg: "#b0b4bc"
                     property string border: "#aa4e4e4e"
                     property string passive: "#4e4e4e"
-                    property string dark:
-                        ""      // empty (derived from passive)
-                    property string extraDark: "" // empty (derived from dark)
+                    property string card: "" // empty (derived from dark)
                     property string action: "#0db9d7"
                     property string accent: "#cc0000"
                     property string red: "#cc0000"
@@ -87,16 +84,14 @@ Singleton {
                     property string purple: "#bf00ff"
                     property string green: "#9ece6a"
                 }
-
                 property JsonObject bright: JsonObject {
                     property string bg: "#aaf5f5f5"
                     property string bgl: "#80ffffff"
-                    property string bge: "#e6e6e6"
+                    property string bge: "#c9c9c9"
                     property string fg: "#2b2f36"
                     property string border: "#aab8b8b8"
                     property string passive: "#b0b0b0"
-                    property string dark: "" // ditto
-                    property string extraDark: "" // ditto
+                    property string card: "" // ditto
                     property string action: "#0a8aa0"
                     property string accent: "#cc0000"
                     property string red: "#c62828"

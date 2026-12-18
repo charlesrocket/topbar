@@ -13,9 +13,9 @@ Item {
     property bool mic: false
     property int deviceId: -1
     property int barLen: 80
-    property color colNormal: Config.colors.fg
-    property color colPassive: Config.colors.passive
-    property color colMuted: Config.colors.red
+    property color colNormal: Theme.fg
+    property color colPassive: Theme.passive
+    property color colMuted: Theme.red
     required property var snd
     readonly property var device: {
         if (!snd.devices)
@@ -202,7 +202,7 @@ Item {
                         height: root.barLen
                         width: 4
                         radius: 6
-                        color: Config.colors.passive
+                        color: Theme.passive
 
                         Rectangle {
                             anchors.bottom: parent.bottom

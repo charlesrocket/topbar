@@ -7,7 +7,7 @@ Rect {
     property bool first
     property bool last
 
-    color: Qt.darker(Config.colors.extraDark, 1.1)
+    color: Theme.card
     topLeftRadius: first ? Config.appearance.cornerRadius : 2
     topRightRadius: first ? Config.appearance.cornerRadius : 2
     bottomLeftRadius: last ? Config.appearance.cornerRadius : 2

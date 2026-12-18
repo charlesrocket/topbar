@@ -27,6 +27,22 @@ RowLayout {
 
     signal logoutRequested
 
+    function resolveColor() {
+        const obj = root.targetObject;
+        const prop = root.targetProperty;
+        const v = obj[prop];
+
+        if (v !== "" && v !== undefined && v !== null)
+            return v;
+
+        if (obj === Theme.palette) {
+            if (prop === "card")
+                return Theme.card;
+        }
+
+        return "transparent";
+    }
+
     function colorToHex(c) {
         function h(v) {
             return Math.round(v * 255).toString(16).padStart(2, '0');
@@ -119,7 +135,7 @@ RowLayout {
                         text: root.label
                         font.family: Config.appearance.fontFamily
                         font.pixelSize: Config.appearance.fontSize
-                        color: Config.colors.fg
+                        color: Theme.fg
                         verticalAlignment: Text.AlignVCenter
                     }
 
@@ -131,8 +147,8 @@ RowLayout {
                         width: 8
                         height: 14
                         radius: 4
-                        color: root.integrationConnected ? Config.colors.green :
-                                                           Config.colors.red
+                        color: root.integrationConnected ? Theme.green :
+                                                           Theme.red
                         border.color: Qt.darker(color, 1.3)
                         border.width: 1
 
@@ -154,7 +170,7 @@ RowLayout {
                     text: root.description
                     font.family: Config.appearance.fontFamily
                     font.pixelSize: Config.appearance.fontSize - 2
-                    color: Config.colors.fg
+                    color: Theme.fg
                     verticalAlignment: Text.AlignVCenter
                 }
             }
@@ -170,7 +186,7 @@ RowLayout {
                 anchors.verticalCenter: parent.verticalCenter
                 height: 2
                 visible: width > 0
-                color: Config.colors.passive
+                color: Theme.passive
 
                 Rectangle {
                     visible: root.description.length > 0
@@ -178,7 +194,7 @@ RowLayout {
                     height: labelColumn.height / 2
                     anchors.left: parent.left
                     anchors.verticalCenter: parent.verticalCenter
-                    color: Config.colors.passive
+                    color: Theme.passive
                 }
             }
 
@@ -224,10 +240,9 @@ RowLayout {
                     anchors.verticalCenter: parent.verticalCenter
                     width: 40
                     implicitHeight: 24
-                    color: visible ? root.targetObject[root.targetProperty] :
-                                     "transparent"
-                    border.color: colorMouseArea.containsMouse
-                                  ? Config.colors.action : Config.colors.border
+                    color: visible ? root.resolveColor() : "transparent"
+                    border.color: colorMouseArea.containsMouse ? Theme.action :
+                                                                 Theme.border
                     border.width: 1
                     radius: Config.appearance.cornerRadius
 
@@ -248,7 +263,7 @@ RowLayout {
                         id: colorDialog
 
                         title: qsTr("Select %1").arg(root.label)
-                        selectedColor: root.targetObject[root.targetProperty]
+                        selectedColor: root.resolveColor()
                         options: ColorDialog.ShowAlphaChannel
 
                         onAccepted: root.targetObject[root.targetProperty]
@@ -267,16 +282,15 @@ RowLayout {
                     font.family: Config.appearance.fontFamily
                     font.pixelSize: Config.appearance.fontSize - 2
                     implicitHeight: 24
-                    selectionColor: Config.colors.action
+                    selectionColor: Theme.action
                     horizontalAlignment: Text.AlignHCenter
-                    selectedTextColor: States.ecoMode ? Config.colors.bge :
-                                                        Config.colors.bg
-                    color: activeFocus ? Config.colors.fg : "transparent"
+                    selectedTextColor: States.ecoMode ? Theme.bge : Theme.bg
+                    color: activeFocus ? Theme.fg : "transparent"
 
                     background: Rectangle {
-                        color: Config.colors.dark
-                        border.color: parent.activeFocus ? Config.colors.action :
-                                                           Config.colors.border
+                        color: Theme.card
+                        border.color: parent.activeFocus ? Theme.action :
+                                                           Theme.border
                         border.width: 1
                         radius: Config.appearance.cornerRadius
 
@@ -302,7 +316,7 @@ RowLayout {
                         text: textField.text
                         elide: Text.ElideLeft
                         font: textField.font
-                        color: Config.colors.fg
+                        color: Theme.fg
                         horizontalAlignment: textField.horizontalAlignment
                         verticalAlignment: Text.AlignVCenter
                         visible: !textField.activeFocus
@@ -337,13 +351,13 @@ RowLayout {
                             implicitHeight: 4
                             height: implicitHeight
                             radius: 2
-                            color: Config.colors.passive
+                            color: Theme.passive
 
                             Rectangle {
                                 width: intSlider.visualPosition * parent.width
                                 height: parent.height
                                 radius: 2
-                                color: Config.colors.accent
+                                color: Theme.accent
                             }
                         }
                         handle: Rectangle {
@@ -354,10 +368,9 @@ RowLayout {
                             implicitWidth: 20
                             implicitHeight: 20
                             radius: 10
-                            color: Config.colors.fg
-                            border.color: intSlider.pressed
-                                          ? Config.colors.action :
-                                            Config.colors.border
+                            color: Theme.fg
+                            border.color: intSlider.pressed ? Theme.action :
+                                                              Theme.border
                             border.width: 1
 
                             Behavior on border.color {
@@ -382,7 +395,7 @@ RowLayout {
                         font.family: Config.appearance.fontFamily
                         font.pixelSize: Config.appearance.fontSize - 2
                         font.bold: true
-                        color: Config.colors.fg
+                        color: Theme.fg
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter
                     }
@@ -401,10 +414,9 @@ RowLayout {
                         id: pathField
 
                         implicitHeight: 24
-                        color: Config.colors.dark
+                        color: Theme.card
                         border.color: pathMouseArea.containsMouse
-                                      ? Config.colors.action :
-                                        Config.colors.border
+                                      ? Theme.action : Theme.border
                         border.width: 1
                         radius: Config.appearance.cornerRadius
 
@@ -422,7 +434,7 @@ RowLayout {
                             anchors.rightMargin: 12
                             font.family: Config.appearance.fontFamily
                             font.pixelSize: Config.appearance.fontSize - 2
-                            color: Config.colors.fg
+                            color: Theme.fg
                             elide: Text.ElideLeft
                             horizontalAlignment: Qt.AlignRight
                             text: root.targetObject[root.targetProperty] || qsTr(
@@ -482,10 +494,9 @@ RowLayout {
                         id: fontField
 
                         implicitHeight: 24
-                        color: Config.colors.dark
+                        color: Theme.card
                         border.color: fontMouseArea.containsMouse
-                                      ? Config.colors.action :
-                                        Config.colors.border
+                                      ? Theme.action : Theme.border
                         border.width: 1
                         radius: Config.appearance.cornerRadius
 
@@ -503,7 +514,7 @@ RowLayout {
                             anchors.rightMargin: 12
                             font.family: Config.appearance.fontFamily
                             font.pixelSize: Config.appearance.fontSize - 2
-                            color: Config.colors.fg
+                            color: Theme.fg
                             elide: Text.ElideLeft
                             horizontalAlignment: Qt.AlignRight
                             text: root.targetObject[root.targetProperty] || qsTr(
@@ -556,9 +567,8 @@ RowLayout {
                         implicitWidth: 48
                         implicitHeight: 24
                         radius: 12
-                        color: parent.checked ? Config.colors.accent :
-                                                Config.colors.passive
-                        border.color: Config.colors.border
+                        color: parent.checked ? Theme.accent : Theme.passive
+                        border.color: Theme.border
                         border.width: 1
 
                         Behavior on color {
@@ -572,7 +582,7 @@ RowLayout {
                             width: 20
                             height: 20
                             radius: 10
-                            color: Config.colors.fg
+                            color: Theme.fg
 
                             Behavior on x {
                                 NumberAnimation {
@@ -605,10 +615,9 @@ RowLayout {
                         font.pixelSize: Config.appearance.fontSize - 3
 
                         background: Rectangle {
-                            color: Config.colors.dark
-                            border.color: logoutButton.hovered
-                                          ? Config.colors.action :
-                                            Config.colors.border
+                            color: Theme.card
+                            border.color: logoutButton.hovered ? Theme.action :
+                                                                 Theme.border
                             border.width: 1
                             radius: Config.appearance.cornerRadius
 
@@ -621,7 +630,7 @@ RowLayout {
 
                             text: logoutButton.text
                             font: logoutButton.font
-                            color: Config.colors.fg
+                            color: Theme.fg
                             horizontalAlignment: Text.AlignHCenter
                             verticalAlignment: Text.AlignVCenter
                         }
@@ -642,9 +651,8 @@ RowLayout {
                             implicitWidth: 48
                             implicitHeight: 24
                             radius: 12
-                            color: parent.checked ? Config.colors.accent :
-                                                    Config.colors.passive
-                            border.color: Config.colors.border
+                            color: parent.checked ? Theme.accent : Theme.passive
+                            border.color: Theme.border
                             border.width: 1
 
                             Behavior on color {
@@ -658,7 +666,7 @@ RowLayout {
                                 width: 20
                                 height: 20
                                 radius: 10
-                                color: Config.colors.fg
+                                color: Theme.fg
 
                                 Behavior on x {
                                     NumberAnimation {

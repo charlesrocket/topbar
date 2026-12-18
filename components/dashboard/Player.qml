@@ -103,7 +103,7 @@ Item {
         Text {
             anchors.centerIn: parent
             text: "󰥠"
-            color: Config.colors.fg
+            color: Theme.fg
             font.pixelSize: Config.appearance.fontSize * 6
             font.family: "Symbols Nerd Font"
         }
@@ -138,7 +138,7 @@ Item {
                     font.pixelSize: Config.appearance.fontSize * 1.4
                     font.family: "Symbols Nerd Font"
                     horizontalAlignment: Text.AlignHCenter
-                    color: Config.colors.fg
+                    color: Theme.fg
                     opacity: Mpris.players.values.length > 1 ? 1.0 : 0.3
                 }
 
@@ -159,7 +159,7 @@ Item {
                 elide: Text.ElideRight
                 font.pixelSize: 13
                 font.family: Config.appearance.fontFamily
-                color: Config.colors.fg
+                color: Theme.fg
                 horizontalAlignment: Text.AlignHCenter
             }
 
@@ -170,7 +170,7 @@ Item {
                 font.pixelSize: Config.appearance.fontSize * 1.4
                 font.bold: true
                 font.family: "Symbols Nerd Font"
-                color: Config.colors.passive
+                color: Theme.passive
                 horizontalAlignment: Text.AlignHCenter
             }
 
@@ -186,7 +186,7 @@ Item {
                     font.pixelSize: Config.appearance.fontSize * 1.4
                     font.family: "Symbols Nerd Font"
                     horizontalAlignment: Text.AlignHCenter
-                    color: Config.colors.fg
+                    color: Theme.fg
                     opacity: Mpris.players.values.length > 1 ? 1.0 : 0.3
                 }
 
@@ -225,8 +225,7 @@ Item {
                         font.pixelSize: Config.appearance.fontSize / 0.6
                         font.family: "Symbols Nerd Font"
                         horizontalAlignment: Text.AlignHCenter
-                        color: player?.shuffle ? Config.colors.fg :
-                                                 Config.colors.fg
+                        color: player?.shuffle ? Theme.fg : Theme.fg
                         opacity: player?.shuffle ? 1.0 : 0.4
                     }
 
@@ -262,7 +261,7 @@ Item {
 
                     Rectangle {
                         anchors.fill: parent
-                        color: Config.colors.extraDark
+                        color: Theme.card
                         visible: cover.status !== Image.Ready
 
                         Text {
@@ -272,7 +271,7 @@ Item {
                             text: ""
                             font.family: "Symbols Nerd Font"
                             font.pixelSize: 80
-                            color: Config.colors.fg
+                            color: Theme.fg
                         }
                     }
                 }
@@ -306,7 +305,7 @@ Item {
                         font.pixelSize: Config.appearance.fontSize / 0.6
                         font.family: "Symbols Nerd Font"
                         horizontalAlignment: Text.AlignHCenter
-                        color: Config.colors.fg
+                        color: Theme.fg
                         opacity: player?.canControl ? 1.0 : 0.4
                     }
 
@@ -341,7 +340,7 @@ Item {
                 font.bold: true
                 font.family: Config.appearance.fontFamily
                 font.pixelSize: 15
-                color: Config.colors.fg
+                color: Theme.fg
                 elide: Text.ElideRight
                 width: parent.width
                 horizontalAlignment: Text.AlignHCenter
@@ -351,7 +350,7 @@ Item {
                 text: root.artist
                 font.pixelSize: 14
                 font.family: Config.appearance.fontFamily
-                color: Config.colors.fg
+                color: Theme.fg
                 elide: Text.ElideRight
                 width: parent.width
                 horizontalAlignment: Text.AlignHCenter
@@ -361,7 +360,7 @@ Item {
                 text: root.album
                 font.pixelSize: 13
                 font.family: Config.appearance.fontFamily
-                color: Config.colors.fg
+                color: Theme.fg
                 elide: Text.ElideRight
                 width: parent.width
                 horizontalAlignment: Text.AlignHCenter
@@ -383,9 +382,9 @@ Item {
                 height: 6
                 border.width: 1
                 border.color: (root.player !== null
-                               && root.player.positionSupported)
-                              ? Config.colors.fg : "transparent"
-                color: Config.colors.extraDark
+                               && root.player.positionSupported) ? Theme.fg :
+                                                                   "transparent"
+                color: Theme.card
                 radius: 3
                 anchors.horizontalCenter: parent.horizontalCenter
 
@@ -394,7 +393,7 @@ Item {
                                                            / root.player.length)
                                                           * parent.width : 0
                     height: parent.height
-                    color: Config.colors.fg
+                    color: Theme.fg
                     radius: 3
                 }
 
@@ -421,7 +420,7 @@ Item {
             Rectangle {
                 width: 35
                 height: 35
-                color: Config.colors.fg
+                color: Theme.fg
                 radius: 17.5
 
                 Text {
@@ -430,7 +429,7 @@ Item {
                     font.pixelSize: 18
                     font.family: "Symbols Nerd Font"
                     horizontalAlignment: Text.AlignHCenter
-                    color: Config.colors.extraDark
+                    color: Theme.card
                     opacity: player?.canGoPrevious ? 1.0 : 0.5
                 }
 
@@ -447,7 +446,7 @@ Item {
             Rectangle {
                 width: 35
                 height: 35
-                color: Config.colors.fg
+                color: Theme.fg
                 radius: 17.5
 
                 Text {
@@ -456,7 +455,7 @@ Item {
                     font.pixelSize: 18
                     font.family: "Symbols Nerd Font"
                     horizontalAlignment: Text.AlignHCenter
-                    color: Config.colors.extraDark
+                    color: Theme.card
                     opacity: player?.canTogglePlaying ? 1.0 : 0.5
                 }
 
@@ -473,7 +472,7 @@ Item {
             Rectangle {
                 width: 35
                 height: 35
-                color: Config.colors.fg
+                color: Theme.fg
                 radius: 17.5
 
                 Text {
@@ -482,7 +481,7 @@ Item {
                     font.pixelSize: 18
                     font.family: "Symbols Nerd Font"
                     horizontalAlignment: Text.AlignHCenter
-                    color: Config.colors.extraDark
+                    color: Theme.card
                     opacity: player?.canGoNext ? 1.0 : 0.5
                 }
 

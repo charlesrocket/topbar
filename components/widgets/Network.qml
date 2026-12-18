@@ -12,10 +12,10 @@ Item {
     id: root
 
     property int fontSize: Config.appearance.fontSize
-    property color colFg: Config.colors.fg
-    property color colAction: Config.colors.action
-    property color colOffline: Config.colors.red
-    property color colPassive: Config.colors.passive
+    property color colFg: Theme.fg
+    property color colAction: Theme.action
+    property color colOffline: Theme.red
+    property color colPassive: Theme.passive
     property bool isOnline: false
     property color colOnline: States.ecoMode ? root.colPassive : root.isOnline
                                                ? root.colFg : root.colOffline

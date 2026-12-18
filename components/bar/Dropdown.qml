@@ -171,7 +171,7 @@ Item {
             ShapePath {
                 strokeColor: "transparent"
                 strokeWidth: -1
-                fillColor: States.ecoMode ? Config.colors.bge : Config.colors.bg
+                fillColor: States.ecoMode ? Theme.bge : Theme.bg
                 startX: -(Config.appearance.cornerRadius * 2)
                 startY: 0
 

@@ -6,9 +6,9 @@ import qs.core
 Item {
     id: root
 
-    property color colMain: Config.colors.fg
+    property color colMain: Theme.fg
     property color colBg: "transparent"
-    property color colBorder: Config.colors.purple
+    property color colBorder: Theme.purple
     property int slideDuration: Config.appearance.animDuration
     property int fontSize: Config.appearance.fontSize
     property string fontFamily: "FiraCode Nerd Font"

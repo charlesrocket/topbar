@@ -94,9 +94,9 @@ Scope {
                                                           + Config.bar.padding)
                 width: row.implicitWidth + (gap * 2)
                 height: iconSize + gap * 2
-                color: States.ecoMode ? Config.colors.bge : Config.colors.bg
-                //color: Qt.alpha(Config.colors.bg, 0.3)
-                border.color: Config.colors.border
+                color: States.ecoMode ? Theme.bge : Theme.bg
+                //color: Qt.alpha(Theme.bg, 0.3)
+                border.color: Theme.border
                 border.width: Config.appearance.borderWidth
                 radius: Config.appearance.roundedCorners
                         ? Config.appearance.cornerRadius : 0
@@ -219,8 +219,7 @@ Scope {
                                 radius: 1.5
                                 scale: item.shown
                                 color: item.alive && item.toplevel.minimized
-                                       ? Config.colors.action :
-                                         Config.colors.accent
+                                       ? Theme.action : Theme.accent
                                 visible: item.alive && (item.toplevel.activated
                                                         || item.toplevel.minimized)
                             }

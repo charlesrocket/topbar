@@ -7,10 +7,10 @@ RowLayout {
     id: root
 
     property int fontSize: Config.appearance.fontSize
-    property color colBar: Config.colors.dark
-    property color colWarning: Config.colors.yellow
-    property color colCritical: Config.colors.red
-    property color colFg: Config.colors.fg
+    property color colBar: "transparent"
+    property color colWarning: Theme.yellow
+    property color colCritical: Theme.red
+    property color colFg: Theme.fg
     property string mountPoint: "/"
     property int barWidth: 8
     property int barHeight: 14
@@ -125,7 +125,7 @@ RowLayout {
             Layout.preferredHeight: root.barHeight
             color: root.colBar
             border.width: 1
-            border.color: Qt.darker(Config.colors.fg, 1.5)
+            border.color: Qt.darker(Theme.fg, 1.5)
             radius: 2
 
             Rectangle {

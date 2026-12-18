@@ -7,7 +7,7 @@ import qs.core
 Text {
     id: root
 
-    property color colMain: Config.colors.fg
+    property color colMain: Theme.fg
     property string fontFamily: "Symbols Nerd Font"
     property int fontSize: Config.appearance.fontSize
     readonly property bool hasAdapter: Bluetooth && Bluetooth.adapters

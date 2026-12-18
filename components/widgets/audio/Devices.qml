@@ -8,11 +8,11 @@ import qs.core
 Item {
     id: root
 
-    property color colBg: States.ecoMode ? Config.colors.bge : Config.colors.bg
-    property color colMain: Config.colors.fg
-    property color colDecor: Config.colors.passive
-    property color colActive: Config.colors.accent
-    property color colCheck: Config.colors.green
+    property color colBg: States.ecoMode ? Theme.bge : Theme.bg
+    property color colMain: Theme.fg
+    property color colDecor: Theme.passive
+    property color colActive: Theme.accent
+    property color colCheck: Theme.green
     property int cornerRadius: 8
     property string fontFamily: Config.appearance.fontFamily
     property int fontSize: Config.appearance.fontSize

@@ -17,11 +17,11 @@ Rectangle {
 
     function getTempColor(temp) {
         if (temp > 80)
-            return Config.colors.red;
+            return Theme.red;
         if (temp > 65)
-            return Config.colors.yellow;
+            return Theme.yellow;
 
-        return Config.colors.fg;
+        return Theme.fg;
     }
 
     anchors.fill: parent
@@ -65,7 +65,7 @@ Rectangle {
                 Layout.preferredHeight: sysinfo.implicitHeight + 20
                 color: "transparent"
                 border.width: 1
-                border.color: Config.colors.passive
+                border.color: Theme.passive
                 radius: Config.appearance.cornerRadius
 
                 RowLayout {
@@ -94,7 +94,7 @@ Rectangle {
                             Layout.fillWidth: true
 
                             Text {
-                                color: Config.colors.fg
+                                color: Theme.fg
                                 font.pixelSize: root.fontSize * 1.3
                                 font.family: "Symbols Nerd Font"
                                 font.bold: false
@@ -105,7 +105,7 @@ Rectangle {
                             }
 
                             Text {
-                                color: Config.colors.fg
+                                color: Theme.fg
                                 font.family: Config.appearance.fontFamily
                                 font.bold: false
                                 font.pixelSize: root.fontSize
@@ -114,7 +114,7 @@ Rectangle {
                             }
 
                             Text {
-                                color: Config.colors.fg
+                                color: Theme.fg
                                 font.pixelSize: root.fontSize * 1.3
                                 font.family: "Symbols Nerd Font"
                                 font.bold: false
@@ -125,7 +125,7 @@ Rectangle {
                             }
 
                             Text {
-                                color: Config.colors.fg
+                                color: Theme.fg
                                 font.family: Config.appearance.fontFamily
                                 font.bold: false
                                 font.pixelSize: root.fontSize
@@ -136,7 +136,7 @@ Rectangle {
 
                         RowLayout {
                             Text {
-                                color: Config.colors.fg
+                                color: Theme.fg
                                 font.family: "Symbols Nerd Font"
                                 font.bold: false
                                 Layout.preferredWidth: root.fontSize * 2
@@ -147,7 +147,7 @@ Rectangle {
                             }
 
                             Text {
-                                color: Config.colors.fg
+                                color: Theme.fg
                                 font.family: Config.appearance.fontFamily
                                 font.bold: false
                                 font.pixelSize: root.fontSize
@@ -159,7 +159,7 @@ Rectangle {
 
                         RowLayout {
                             Text {
-                                color: Config.colors.fg
+                                color: Theme.fg
                                 font.family: "Symbols Nerd Font"
                                 font.bold: false
                                 font.pixelSize: root.fontSize * 1.3
@@ -170,7 +170,7 @@ Rectangle {
                             }
 
                             Text {
-                                color: Config.colors.fg
+                                color: Theme.fg
                                 font.family: Config.appearance.fontFamily
                                 font.bold: false
                                 font.pixelSize: root.fontSize
@@ -182,7 +182,7 @@ Rectangle {
 
                         RowLayout {
                             Text {
-                                color: Config.colors.fg
+                                color: Theme.fg
                                 font.family: "Symbols Nerd Font"
                                 font.bold: false
                                 Layout.preferredWidth: root.fontSize * 2
@@ -193,7 +193,7 @@ Rectangle {
                             }
 
                             Text {
-                                color: Config.colors.fg
+                                color: Theme.fg
                                 font.family: Config.appearance.fontFamily
                                 font.pixelSize: root.fontSize
                                 font.bold: false
@@ -222,7 +222,7 @@ Rectangle {
                     height: 280
                     color: "transparent"
                     border.width: 1
-                    border.color: Config.colors.passive
+                    border.color: Theme.passive
                     radius: Config.appearance.cornerRadius
 
                     ColumnLayout {
@@ -242,7 +242,7 @@ Rectangle {
                                 Layout.fillWidth: false
                                 Layout.preferredWidth: 10
                                 radius: Config.appearance.cornerRadius
-                                color: Config.colors.extraDark
+                                color: Theme.card
                                 clip: true
 
                                 Rectangle {
@@ -273,7 +273,7 @@ Rectangle {
                                 Layout.fillWidth: false
                                 Layout.preferredWidth: 10
                                 radius: Config.appearance.cornerRadius
-                                color: Config.colors.extraDark
+                                color: Theme.card
                                 clip: true
 
                                 Rectangle {
@@ -313,7 +313,7 @@ Rectangle {
                 Layout.preferredHeight: 320
                 color: "transparent"
                 border.width: 1
-                border.color: Config.colors.passive
+                border.color: Theme.passive
                 radius: Config.appearance.cornerRadius
 
                 Player {
@@ -328,7 +328,7 @@ Rectangle {
                 implicitHeight: 80
                 color: "transparent"
                 border.width: 1
-                border.color: Config.colors.passive
+                border.color: Theme.passive
                 radius: Config.appearance.cornerRadius
 
                 RowLayout {
@@ -338,7 +338,7 @@ Rectangle {
                     // icon
                     Text {
                         text: ""
-                        color: Config.colors.fg
+                        color: Theme.fg
                         font.pixelSize: root.fontSize * 2
                         font.family: "Symbols Nerd Font"
                         horizontalAlignment: Text.AlignLeft
@@ -351,7 +351,7 @@ Rectangle {
                     Text {
                         text: root.mail || root.mailErr.replace(
                                   /\s+for\s+\S+[\s\S]*$/, "")
-                        color: Config.colors.fg
+                        color: Theme.fg
                         font.pixelSize: root.fontSize
                         font.family: Config.appearance.fontFamily
                         horizontalAlignment: Text.AlignRight

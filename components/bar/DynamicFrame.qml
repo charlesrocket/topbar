@@ -37,7 +37,7 @@ Item {
     // base
     Shape {
         ShapePath {
-            strokeColor: Config.colors.border
+            strokeColor: Theme.border
             strokeWidth: root.sw
             fillColor: "transparent"
             capStyle: ShapePath.FlatCap
@@ -105,7 +105,7 @@ Item {
         opacity: 1 - root.reveal
 
         ShapePath {
-            strokeColor: Config.colors.border
+            strokeColor: Theme.border
             strokeWidth: root.sw
             fillColor: "transparent"
             capStyle: ShapePath.FlatCap
@@ -125,7 +125,7 @@ Item {
         opacity: root.reveal
 
         ShapePath {
-            strokeColor: Config.colors.border
+            strokeColor: Theme.border
             strokeWidth: root.sw
             fillColor: "transparent"
             capStyle: ShapePath.FlatCap

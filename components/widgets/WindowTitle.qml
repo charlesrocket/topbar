@@ -13,8 +13,8 @@ Item {
     property int fontSize: Config.appearance.fontSize
     property int length: 80
     property string fontFamily: "JetBrainsMono Nerd Font"
-    property color colFg: Config.colors.fg
-    property color colPassive: Qt.darker(Config.colors.passive, 1.5)
+    property color colFg: Theme.fg
+    property color colPassive: Qt.darker(Theme.passive, 1.5)
     property int animDuration: Config.appearance.animDuration
     property string emptyTitle: Config.bar.title.empty
     readonly property var screenToplevel: {

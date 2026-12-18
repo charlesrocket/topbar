@@ -11,10 +11,10 @@ Item {
     id: root
 
     property int slideDuration: Config.appearance.animDuration
-    property color colMain: Config.colors.fg
-    property color colButton: Config.colors.accent
-    property color colGreen: Config.colors.green
-    property color colPurple: Config.colors.purple
+    property color colMain: Theme.fg
+    property color colButton: Theme.accent
+    property color colGreen: Theme.green
+    property color colPurple: Theme.purple
     property string fontFamily: "FiraCode Nerd Font"
     property int fontSize: Config.appearance.fontSize
 

@@ -23,7 +23,7 @@ Item {
         color: "transparent"
         anchors.centerIn: parent
         radius: Config.appearance.cornerRadius
-        border.color: Config.colors.passive
+        border.color: Theme.passive
         border.width: 1
 
         ColumnLayout {
@@ -49,7 +49,7 @@ Item {
                         font.family: Config.appearance.fontFamily
                         font.pixelSize: Config.appearance.fontSize
                         font.bold: true
-                        color: Config.colors.fg
+                        color: Theme.fg
                     }
                 }
             }
@@ -58,7 +58,7 @@ Item {
                 implicitHeight: 1
                 Layout.fillWidth: true
                 Layout.topMargin: 4
-                color: Config.colors.passive
+                color: Theme.passive
             }
 
             MonthGrid {
@@ -80,8 +80,8 @@ Item {
 
                     implicitWidth: 32
                     implicitHeight: 32
-                    color: isSelected ? Config.colors.accent : isToday
-                                        ? Config.colors.fg : "transparent"
+                    color: isSelected ? Theme.accent : isToday ? Theme.fg :
+                                                                 "transparent"
                     radius: height / 2
 
                     Behavior on color {
@@ -95,14 +95,11 @@ Item {
                         text: model.day
                         font.family: Config.appearance.fontFamily
                         font.pixelSize: Config.appearance.fontSize
-                        color: parent.isSelected ? Config.colors.fg :
-                                                   parent.isToday
-                                                   ? Config.colors.extraDark :
+                        color: parent.isSelected ? Theme.fg : parent.isToday
+                                                   ? Theme.card :
                                                      parent.isCurrentMonth
-                                                     ? Config.colors.fg :
-                                                       Qt.darker(
-                                                           Config.colors.fg,
-                                                           1.7)
+                                                     ? Theme.fg : Qt.darker(
+                                                           Theme.fg, 1.7)
                         font.bold: parent.isToday || parent.isSelected
                     }
 

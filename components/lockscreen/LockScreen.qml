@@ -86,8 +86,7 @@ Item {
 
                         width: clockRow.implicitWidth + 22
                         height: clockRow.implicitHeight + 12
-                        color: States.ecoMode ? Config.colors.bge :
-                                                Config.colors.bg
+                        color: States.ecoMode ? Theme.bge : Theme.bg
                         radius: Config.appearance.cornerRadius
 
                         Loader {
@@ -141,7 +140,7 @@ Item {
                                                   clockRect.currentTime,
                                                   "HH:mm")
                                         font.pixelSize: 22
-                                        color: Config.colors.fg
+                                        color: Theme.fg
                                         font.family: "FiraCode Nerd Font"
                                         font.bold: true
                                         anchors.centerIn: parent
@@ -165,8 +164,7 @@ Item {
 
                         width: battRow.implicitWidth + 22
                         height: battRow.implicitHeight + 12
-                        color: States.ecoMode ? Config.colors.bge :
-                                                Config.colors.bg
+                        color: States.ecoMode ? Theme.bge : Theme.bg
                         radius: Config.appearance.cornerRadius
 
                         Loader {
@@ -214,11 +212,11 @@ Item {
                                         verticalAlignment: Text.AlignVCenter
                                         color: {
                                             if (States.battery.isCharging)
-                                                return Config.colors.yellow;
+                                                return Theme.yellow;
                                             if (States.battery.percentage <= 34)
-                                                return Config.colors.red;
+                                                return Theme.red;
 
-                                            return Config.colors.fg;
+                                            return Theme.fg;
                                         }
                                     }
                                 }
@@ -249,7 +247,7 @@ Item {
 
             width: buttonsRow.implicitWidth + 18
             height: buttonsRow.implicitHeight + 12
-            color: States.ecoMode ? Config.colors.bge : Config.colors.bg
+            color: States.ecoMode ? Theme.bge : Theme.bg
             radius: Config.appearance.cornerRadius
 
             Loader {
@@ -281,7 +279,7 @@ Item {
                     Rectangle {
                         anchors.fill: parent
                         radius: Config.appearance.cornerRadius
-                        color: powerMouseArea.containsMouse ? Config.colors.fg :
+                        color: powerMouseArea.containsMouse ? Theme.fg :
                                                               "transparent"
 
                         Behavior on color {
@@ -294,8 +292,8 @@ Item {
                             font.pixelSize: 22
                             font.bold: true
                             anchors.centerIn: parent
-                            color: powerMouseArea.containsMouse
-                                   ? Config.colors.accent : Config.colors.fg
+                            color: powerMouseArea.containsMouse ? Theme.accent :
+                                                                  Theme.fg
 
                             Behavior on color {
                                 ColAnim {}
@@ -322,7 +320,7 @@ Item {
                     Rectangle {
                         anchors.fill: parent
                         radius: Config.appearance.cornerRadius
-                        color: sleepMouseArea.containsMouse ? Config.colors.fg :
+                        color: sleepMouseArea.containsMouse ? Theme.fg :
                                                               "transparent"
 
                         Behavior on color {
@@ -335,8 +333,8 @@ Item {
                             font.pixelSize: 22
                             font.bold: true
                             anchors.centerIn: parent
-                            color: sleepMouseArea.containsMouse
-                                   ? Config.colors.accent : Config.colors.fg
+                            color: sleepMouseArea.containsMouse ? Theme.accent :
+                                                                  Theme.fg
 
                             Behavior on color {
                                 ColAnim {}
@@ -363,7 +361,7 @@ Item {
                     Rectangle {
                         anchors.fill: parent
                         radius: Config.appearance.cornerRadius
-                        color: rebootMouseArea.containsMouse ? Config.colors.fg :
+                        color: rebootMouseArea.containsMouse ? Theme.fg :
                                                                "transparent"
 
                         Behavior on color {
@@ -376,8 +374,8 @@ Item {
                             font.pixelSize: 22
                             font.bold: true
                             anchors.centerIn: parent
-                            color: rebootMouseArea.containsMouse
-                                   ? Config.colors.accent : Config.colors.fg
+                            color: rebootMouseArea.containsMouse ? Theme.accent :
+                                                                   Theme.fg
 
                             Behavior on color {
                                 ColAnim {}
@@ -460,18 +458,18 @@ Item {
 
                     implicitWidth: usernameText.implicitWidth + 20
                     implicitHeight: usernameText.implicitHeight + 12
-                    color: States.ecoMode ? Config.colors.bge : Config.colors.bg
+                    color: States.ecoMode ? Theme.bge : Theme.bg
                     radius: Config.appearance.cornerRadius
 
                     //border.width: 1
-                    //border.color: Config.colors.passive
+                    //border.color: Theme.passive
 
                     Text {
                         id: usernameText
 
                         anchors.centerIn: parent
                         text: root.name
-                        color: Config.colors.fg
+                        color: Theme.fg
                         font.family: Config.appearance.fontFamily
                         font.pixelSize: 18
                         font.bold: false
@@ -518,10 +516,9 @@ Item {
                         id: blinkBorder
 
                         property real borderOpacity: 0
-                        readonly property color blinkColor: Config.colors.accent
+                        readonly property color blinkColor: Theme.accent
 
-                        color: States.ecoMode ? Config.colors.bge :
-                                                Config.colors.bg
+                        color: States.ecoMode ? Theme.bge : Theme.bg
                         radius: Config.appearance.cornerRadius
                         border.width: 2
                         border.color: Qt.rgba(blinkColor.r, blinkColor.g,
@@ -568,8 +565,7 @@ Item {
                         anchors.centerIn: parent
                         text: root.context.showFailure ? "INCORRECT PASSWORD" :
                                                          "PASSWORD"
-                        color: root.context.showFailure ? Config.colors.red :
-                                                          Config.colors.fg
+                        color: root.context.showFailure ? Theme.red : Theme.fg
                         opacity: root.context.showFailure ? 1 : 0.5
                         font.family: Config.appearance.fontFamily
                         font.bold: false

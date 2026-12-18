@@ -97,8 +97,7 @@ Loader {
 
                                 Layout.fillWidth: true
                                 Layout.fillHeight: true
-                                color: States.ecoMode ? Config.colors.bge :
-                                                        Config.colors.bg
+                                color: States.ecoMode ? Theme.bge : Theme.bg
                                 focus: true
                                 topLeftRadius: (row === 0 && col === 0)
                                                ? cornerRadius : 0
@@ -158,8 +157,7 @@ Loader {
 
                                             color: (mouseArea.containsMouse
                                                     || buttonRect.activeFocus)
-                                                   ? Config.colors.accent :
-                                                     Config.colors.fg
+                                                   ? Theme.accent : Theme.fg
                                             font.pixelSize: 105
                                             font.family: "Symbols Nerd Font"
                                             text: `${buttonRect.modelData.icon}`
@@ -182,8 +180,7 @@ Loader {
                                             text: buttonRect.modelData.text
                                             color: (mouseArea.containsMouse
                                                     || buttonRect.activeFocus)
-                                                   ? Config.colors.accent :
-                                                     Config.colors.fg
+                                                   ? Theme.accent : Theme.fg
                                             font.pointSize: 14
                                             font.bold: true
                                             font.family:
