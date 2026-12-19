@@ -763,8 +763,11 @@ RowLayout {
                         font.pixelSize: Config.appearance.fontSize - 2
                     }
                     delegate: ItemDelegate {
-                        width: comboBox.popup.width - 8
+                        id: del
+
+                        width: comboBox.popup.width - 2
                         height: 28
+                        highlighted: comboBox.highlightedIndex === index
 
                         contentItem: Text {
                             leftPadding: 12
@@ -775,10 +778,38 @@ RowLayout {
                             verticalAlignment: Text.AlignVCenter
                         }
                         background: Rectangle {
-                            color: highlighted ? Qt.rgba(Theme.accent.r,
-                                                         Theme.accent.g,
-                                                         Theme.accent.b, 0.2) :
-                                                 "transparent"
+                            color: del.highlighted || del.hovered ? Qt.rgba(
+                                                                        Theme.accent.r,
+                                                                        Theme.accent.g,
+                                                                        Theme.accent.b,
+                                                                        0.2) : "transparent"
+                        }
+                    }
+                    popup: Popup {
+                        y: comboBox.height + 2
+                        width: comboBox.width
+                        padding: 1
+                        implicitHeight: Math.min(contentItem.implicitHeight + 2,
+                                                 240)
+
+                        contentItem: ListView {
+                            clip: true
+                            implicitHeight: contentHeight
+                            model: comboBox.popup.visible
+                                   ? comboBox.delegateModel : null
+                            currentIndex: comboBox.highlightedIndex
+                        }
+                        background: Rectangle {
+                            radius: Config.appearance.cornerRadius
+                            color: Theme.bge
+
+                            Rectangle {
+                                anchors.fill: parent
+                                radius: parent.radius
+                                color: Theme.card
+                                border.width: 1
+                                border.color: Theme.border
+                            }
                         }
                     }
 
