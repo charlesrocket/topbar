@@ -91,10 +91,10 @@ Singleton {
                 property JsonObject light: JsonObject {
                     property string bg: "#aaf5f5f5"
                     property string bgl: "#80ffffff"
-                    property string bge: "#c9c9c9"
+                    property string bge: "#cdcdcd"
                     property string fg: "#2b2f36"
                     property string border: "#805d5d5d"
-                    property string passive: "#b0b0b0"
+                    property string passive: "#a0a0a0"
                     property string card: "" // ditto
                     property string action: "#0a8aa0"
                     property string accent: "#cc0000"
