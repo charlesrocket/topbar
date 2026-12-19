@@ -54,12 +54,6 @@ Item {
         }
     }
 
-    SystemClock {
-        id: clock
-
-        precision: SystemClock.Minutes
-    }
-
     Process {
         id: notify
 
@@ -191,7 +185,7 @@ Item {
             id: clockText
 
             anchors.centerIn: parent
-            text: Qt.formatDateTime(clock.date, "HH:mm")
+            text: Qt.formatDateTime(SharedClock.date, "HH:mm")
             color: root.colMain
 
             font {
@@ -205,7 +199,7 @@ Item {
     Connections {
         function onHoveredChanged() {
             if (hoverDetector.hovered) {
-                dateText.text = Qt.formatDateTime(clock.date,
+                dateText.text = Qt.formatDateTime(SharedClock.date,
                                                   "ddd dd MMMM yyyy");
             }
         }

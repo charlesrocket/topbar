@@ -19,12 +19,16 @@ RowLayout {
     property bool last
     property real sliderFrom: 0
     property real sliderTo: 100
+    property bool _hoverArmed: false
+    property point _hoverScenePos
     property real sliderStepSize: 1
     property string description: ""
     property bool status: false
     property bool integrationConnected: valueType === "integration" ? status :
                                                                       false
+    property var comboOptions: []
 
+    signal comboChanged(string value)
     signal logoutRequested
 
     function resolveColor() {
@@ -59,10 +63,14 @@ RowLayout {
     SettingRect {
         id: rowRect
 
-        property bool expanded: mouse.hovered && (root.valueType === "string"
-                                                  || root.valueType === "font"
-                                                  || root.valueType === "path"
-                                                  || root.valueType === "int")
+        property bool expanded: root._hoverArmed && (root.valueType
+                                                     === "string"
+                                                     || root.valueType
+                                                     === "font"
+                                                     || root.valueType
+                                                     === "path"
+                                                     || root.valueType
+                                                     === "int")
 
         first: root.first
         last: root.last
@@ -73,6 +81,25 @@ RowLayout {
             id: mouse
 
             acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+
+            onHoveredChanged: {
+                // TODO
+                if (hovered) {
+                    _hoverScenePos = point.scenePosition;
+                    _hoverArmed = false;
+                } else {
+                    _hoverArmed = false;
+                }
+            }
+            onPointChanged: {
+                if (!hovered || _hoverArmed)
+                    return;
+                var dx = point.scenePosition.x - _hoverScenePos.x;
+                var dy = point.scenePosition.y - _hoverScenePos.y;
+
+                if (dx * dx + dy * dy > 9)
+                    _hoverArmed = true;
+            }
         }
 
         Item {
@@ -208,7 +235,9 @@ RowLayout {
                                                                      === "bool"
                                                                      ? 48 : root.valueType
                                                                        === "integration"
-                                                                       ? 110 : root.rowWidth
+                                                                       ? 110 : root.valueType
+                                                                         === "combo"
+                                                                         ? 160 : root.rowWidth
                 readonly property real expandedWidth: Math.max(collapsedWidth,
                                                                Math.min(rowRect.width
                                                                         / 2, contentRow.width
@@ -678,6 +707,85 @@ RowLayout {
 
                         onToggled: root.targetObject[root.targetProperty]
                                    = checked
+                    }
+                }
+
+                // combo
+                ComboBox {
+                    id: comboBox
+
+                    visible: root.valueType === "combo"
+                    anchors.verticalCenter: parent.verticalCenter
+                    anchors.right: parent.right
+                    anchors.left: parent.left
+                    implicitHeight: 24
+                    padding: 0
+                    topPadding: 0
+                    bottomPadding: 0
+                    leftPadding: 0
+                    rightPadding: 0
+                    model: root.comboOptions
+                    currentIndex: {
+                        var v = root.targetObject[root.targetProperty];
+                        var i = root.comboOptions.indexOf(v);
+                        return i >= 0 ? i : 0;
+                    }
+
+                    background: Rectangle {
+                        color: Theme.card
+                        border.color: comboBox.hovered
+                                      || comboBox.popup.visible ? Theme.action :
+                                                                  Theme.border
+                        border.width: 1
+                        radius: Config.appearance.cornerRadius
+
+                        Behavior on border.color {
+                            ColAnim {}
+                        }
+                    }
+                    contentItem: Text {
+                        leftPadding: 12
+                        rightPadding: 24
+                        text: comboBox.displayText
+                        font.family: Config.appearance.fontFamily
+                        font.pixelSize: Config.appearance.fontSize - 2
+                        color: Theme.fg
+                        verticalAlignment: Text.AlignVCenter
+                        horizontalAlignment: Text.AlignHCenter
+                        elide: Text.ElideRight
+                    }
+                    indicator: Text {
+                        x: comboBox.width - width - 10
+                        y: (comboBox.height - height) / 2
+                        text: ""
+                        color: Theme.fg
+                        font.family: "Symbols Nerd Font"
+                        font.pixelSize: Config.appearance.fontSize - 2
+                    }
+                    delegate: ItemDelegate {
+                        width: comboBox.popup.width - 8
+                        height: 28
+
+                        contentItem: Text {
+                            leftPadding: 12
+                            text: modelData
+                            color: Theme.fg
+                            font.family: Config.appearance.fontFamily
+                            font.pixelSize: Config.appearance.fontSize - 2
+                            verticalAlignment: Text.AlignVCenter
+                        }
+                        background: Rectangle {
+                            color: highlighted ? Qt.rgba(Theme.accent.r,
+                                                         Theme.accent.g,
+                                                         Theme.accent.b, 0.2) :
+                                                 "transparent"
+                        }
+                    }
+
+                    onActivated: index => {
+                        var value = root.comboOptions[index];
+                        root.targetObject[root.targetProperty] = value;
+                        root.comboChanged(value);
                     }
                 }
             }

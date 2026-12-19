@@ -61,13 +61,17 @@ Singleton {
                 property string fontFamily: "Hack Nerd Font"
                 property int fontSize: 14
                 property int borderWidth: 1
-                // TODO single corner option?
+                // TODO single corner option
                 property int cornerRadius: 8
                 property bool roundedCorners: true
                 property int animDuration: 250
                 property bool blur: true
+                // TODO sunset/sunrise
+                property string autoSource: "system"
+                property string autoDarkAt: "17:35"
+                property string autoLightAt: "07:00"
                 property bool shadows: true
-                property string theme: "dark" // "light" | "dark"
+                property string theme: "auto" // "light" | "dark" | "auto"
 
                 property JsonObject dark: JsonObject {
                     property string bg: "#aa000000"
@@ -84,7 +88,7 @@ Singleton {
                     property string purple: "#bf00ff"
                     property string green: "#9ece6a"
                 }
-                property JsonObject bright: JsonObject {
+                property JsonObject light: JsonObject {
                     property string bg: "#aaf5f5f5"
                     property string bgl: "#80ffffff"
                     property string bge: "#c9c9c9"

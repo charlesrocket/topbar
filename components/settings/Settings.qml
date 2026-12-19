@@ -647,6 +647,39 @@ FloatingWindow {
 
                                     ThemeRow {}
 
+                                    ColumnLayout {
+                                        implicitWidth: parent.width
+                                        spacing: root.gap
+                                        visible: Theme.isAuto
+
+                                        SettingRow {
+                                            label: "Auto source"
+                                            targetObject: Config.appearance
+                                            targetProperty: "autoSource"
+                                            valueType: "combo"
+                                            comboOptions: ["schedule", "system"]
+                                            description:
+                                                "Use schedule times or the system theme (gsettings)."
+                                        }
+
+                                        SettingRow {
+                                            label: "Dark from"
+                                            targetObject: Config.appearance
+                                            targetProperty: "autoDarkAt"
+                                            valueType: "string"
+                                            description: "24-hour HH:MM."
+                                        }
+
+                                        SettingRow {
+                                            label: "Light from"
+                                            targetObject: Config.appearance
+                                            targetProperty: "autoLightAt"
+                                            valueType: "string"
+                                            last: true
+                                            description: "24-hour HH:MM."
+                                        }
+                                    }
+
                                     SettingLabel {
                                         label: "Geometry"
                                     }
@@ -661,7 +694,7 @@ FloatingWindow {
                                             root.validateSection(
                                                         Config.appearance,
                                                         appearanceSection,
-                                                        "Config.appearance", 3);
+                                                        "Config.appearance", 6);
                                         }
 
                                         SettingRow {
@@ -737,7 +770,7 @@ FloatingWindow {
 
                                     SettingLabel {
                                         label: Theme.isDark ? "Colors (dark)" :
-                                                              "Colors (bright)"
+                                                              "Colors (light)"
                                     }
 
                                     ColumnLayout {
@@ -1841,11 +1874,18 @@ FloatingWindow {
         font.bold: true
         color: Theme.fg
     }
-    component ThemeRow: Rectangle {
+    component ThemeRow: Rect {
+        property bool first: true
+        property bool last: !Theme.isAuto
+
         Layout.fillWidth: true
-        implicitHeight: 52
+        implicitHeight: 42
         radius: Config.appearance.cornerRadius
         color: Theme.card
+        topLeftRadius: first ? Config.appearance.cornerRadius : 2
+        topRightRadius: first ? Config.appearance.cornerRadius : 2
+        bottomLeftRadius: last ? Config.appearance.cornerRadius : 2
+        bottomRightRadius: last ? Config.appearance.cornerRadius : 2
 
         Item {
             id: contentRow
@@ -1868,15 +1908,6 @@ FloatingWindow {
                     font.family: Config.appearance.fontFamily
                     font.pixelSize: Config.appearance.fontSize + 1
                 }
-
-                Text {
-                    Layout.fillWidth: true
-                    wrapMode: Text.WordWrap
-                    text: "Switch between dark and bright palettes."
-                    color: Theme.fg
-                    font.family: Config.appearance.fontFamily
-                    font.pixelSize: Config.appearance.fontSize - 1
-                }
             }
 
             Row {
@@ -1887,15 +1918,16 @@ FloatingWindow {
                 spacing: 8
 
                 Repeater {
-                    model: ["dark", "bright"]
+                    model: ["auto", "dark", "light"]
 
                     delegate: Button {
                         id: modeButton
 
                         required property string modelData
-                        readonly property bool current: Theme.mode === modelData
+                        readonly property bool current: Theme.preference
+                                                        === modelData
 
-                        width: 90
+                        width: 70
                         height: 30
 
                         background: Rectangle {
@@ -1919,6 +1951,7 @@ FloatingWindow {
                             color: modeButton.current ? Theme.bge : Theme.fg
                             font.family: Config.appearance.fontFamily
                             font.pixelSize: Config.appearance.fontSize
+                            font.bold: true
                             horizontalAlignment: Text.AlignHCenter
                             verticalAlignment: Text.AlignVCenter
                         }
