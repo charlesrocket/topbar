@@ -657,9 +657,9 @@ FloatingWindow {
                                             targetObject: Config.appearance
                                             targetProperty: "autoSource"
                                             valueType: "combo"
+                                            last: Config.appearance.autoSource
+                                                  === "system"
                                             comboOptions: ["schedule", "system"]
-                                            description:
-                                                "Use schedule times or the system theme (gsettings)."
                                         }
 
                                         SettingRow {
@@ -667,6 +667,8 @@ FloatingWindow {
                                             targetObject: Config.appearance
                                             targetProperty: "autoDarkAt"
                                             valueType: "string"
+                                            visible: Config.appearance.autoSource
+                                                     === "schedule"
                                             description: "24-hour HH:MM."
                                         }
 
@@ -675,6 +677,8 @@ FloatingWindow {
                                             targetObject: Config.appearance
                                             targetProperty: "autoLightAt"
                                             valueType: "string"
+                                            visible: Config.appearance.autoSource
+                                                     === "schedule"
                                             last: true
                                             description: "24-hour HH:MM."
                                         }
