@@ -2,6 +2,31 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.7.0] - 2026-12-19
+
+### Bug Fixes
+
+- Animate layout icon
+- Update default wallpaper
+- Update wallpaper string
+- Make `defaultWallpaper` read-only
+- Normalize borders
+- Switch title
+- Set preferences button
+- Correct `config`
+- Edit bright colors
+- Autohide `schedule` settings
+- Adjust card tone
+- Change `autoSource` label
+- Fix combo popup
+- Adjust `light.fg`
+
+### Features
+
+- Add `theme`
+- Switch to theme colors
+- Add theme tracker
+
 ## [0.6.1] - 2026-12-09
 
 ### Bug Fixes
