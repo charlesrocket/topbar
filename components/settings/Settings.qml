@@ -653,7 +653,7 @@ FloatingWindow {
                                         visible: Theme.isAuto
 
                                         SettingRow {
-                                            label: "Auto source"
+                                            label: "Source"
                                             targetObject: Config.appearance
                                             targetProperty: "autoSource"
                                             valueType: "combo"
