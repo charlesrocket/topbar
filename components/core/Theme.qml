@@ -18,7 +18,7 @@ Singleton {
     readonly property bool isDark: mode === "dark"
     readonly property string autoSource: Config.appearance.autoSource
                                          ?? "schedule"
-    readonly property bool useSystem: autoSource === "system" && systemAvailable
+    readonly property bool useSystem: autoSource === "system" && !systemFailed
     readonly property bool autoDark: useSystem ? systemDark : scheduleDark
     readonly property bool scheduleDark: {
         const now = SharedClock.hours * 60 + SharedClock.minutes;
@@ -28,7 +28,7 @@ Singleton {
                                                               && now < light);
     }
     property bool systemDark: true
-    property bool systemAvailable: false
+    property bool systemFailed: false
     readonly property var palette: isDark ? Config.appearance.dark :
                                             Config.appearance.light
     property color bg: palette.bg
@@ -91,14 +91,14 @@ Singleton {
 
         stdout: SplitParser {
             onRead: data => {
-                root.systemAvailable = true;
+                root.systemFailed = false;
                 root.systemDark = data.includes("dark");
             }
         }
 
         onExited: code => {
-            if (code !== 0)
-                root.systemAvailable = false;
+            if (code !== 0 && root.isAuto && root.autoSource === "system")
+                root.systemFailed = true;
         }
     }
 
