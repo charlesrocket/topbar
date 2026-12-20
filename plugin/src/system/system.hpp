@@ -1,18 +1,18 @@
 #pragma once
 
 #include <optional>
+#include <qcontainerfwd.h>
 #include <qobject.h>
 #include <qqmlintegration.h>
 #include <qstring.h>
 #include <qstringlist.h>
 #include <qtimer.h>
 #include <qtmetamacros.h>
+#include <qtypes.h>
 #include <qvariant.h>
 #include <qvector.h>
 
 namespace topbar::system {
-
-// NOLINTBEGIN(misc-include-cleaner)
 
 class System : public QObject {
     Q_OBJECT;
@@ -54,12 +54,13 @@ class System : public QObject {
     [[nodiscard]] QStringList jails() const;
     [[nodiscard]] QString userObject() const;
 
+    Q_INVOKABLE void setThemeWithDark(bool dark);
     Q_INVOKABLE void setPollInterval(int ms);
     Q_INVOKABLE void setPollingEnabled(bool enabled);
     Q_INVOKABLE void setDiskMountPoint(const QString &path);
     Q_INVOKABLE void setUserIcon(const QString &path);
     Q_INVOKABLE void currentUserObjectPath();
-    Q_INVOKABLE [[nodiscard]] QString uptime();
+    Q_INVOKABLE [[nodiscard]] QString uptime() const;
 
   signals:
     void cpuTempChanged();
@@ -89,6 +90,7 @@ class System : public QObject {
 
     int mCpuCores = 1;
     int mInstalledMemory = 0;
+    qint64 mBootTimeSec = 0;
     QVector<qint64> mPrevTicks; // mCpuCores * kCpuStates
     bool mHasPrevTicks = false;
 
@@ -106,7 +108,5 @@ class System : public QObject {
     bool mPollingEnabled = true;
     QTimer *mPollTimer = nullptr;
 };
-
-// NOLINTEND(misc-include-cleaner)
 
 } // namespace topbar::system

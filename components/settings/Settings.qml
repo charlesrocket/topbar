@@ -653,23 +653,11 @@ FloatingWindow {
                                         visible: Theme.isAuto
 
                                         SettingRow {
-                                            label: "Source"
-                                            targetObject: Config.appearance
-                                            targetProperty: "autoSource"
-                                            valueType: "combo"
-                                            last: Config.appearance.autoSource
-                                                  === "system"
-                                            comboOptions: ["schedule", "system"]
-                                        }
-
-                                        SettingRow {
                                             label: "Dark from"
                                             targetObject: Config.appearance
                                             targetProperty: "autoDarkAt"
                                             valueType: "string"
-                                            visible: Config.appearance.autoSource
-                                                     === "schedule"
-                                            description: "24-hour HH:MM."
+                                            description: "24-hour HH:MM format."
                                         }
 
                                         SettingRow {
@@ -677,10 +665,8 @@ FloatingWindow {
                                             targetObject: Config.appearance
                                             targetProperty: "autoLightAt"
                                             valueType: "string"
-                                            visible: Config.appearance.autoSource
-                                                     === "schedule"
                                             last: true
-                                            description: "24-hour HH:MM."
+                                            description: "24-hour HH:MM format."
                                         }
                                     }
 
@@ -698,7 +684,7 @@ FloatingWindow {
                                             root.validateSection(
                                                         Config.appearance,
                                                         appearanceSection,
-                                                        "Config.appearance", 6);
+                                                        "Config.appearance", 5);
                                         }
 
                                         SettingRow {

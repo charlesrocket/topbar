@@ -67,7 +67,6 @@ Singleton {
                 property int animDuration: 250
                 property bool blur: true
                 // TODO sunset/sunrise
-                property string autoSource: "system"
                 property string autoDarkAt: "17:35"
                 property string autoLightAt: "07:00"
                 property bool shadows: true

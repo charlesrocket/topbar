@@ -2,16 +2,31 @@
 
 #include <QDBusConnection>
 #include <QDBusInterface>
+#include <QProcess>
 #include <algorithm>
+#include <cctype>
+#include <cerrno>
+#include <cstddef>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <ctime>
+#include <iterator>
 #include <limits>
 #include <pwd.h>
 #include <qcontainerfwd.h>
+#include <qdbuserror.h>
+#include <qdbusextratypes.h>
+#include <qdbusmessage.h>
+#include <qdbuspendingcall.h>
+#include <qdbuspendingreply.h>
 #include <qdbusreply.h>
 #include <qdir.h>
 #include <qfile.h>
 #include <qfileinfo.h>
 #include <qlogging.h>
 #include <qloggingcategory.h>
+#include <qnamespace.h>
 #include <qobject.h>
 #include <qstring.h>
 #include <qstringlist.h>
@@ -19,7 +34,9 @@
 #include <qtmetamacros.h>
 #include <qurl.h>
 #include <qvariant.h>
+#include <string>
 #include <unistd.h>
+#include <vector>
 
 // clang-format off
 #ifdef __FreeBSD__
@@ -45,10 +62,14 @@ constexpr auto K_ACCOUNTS_SERVICE = "org.freedesktop.Accounts";
 constexpr auto K_ACCOUNTS_PATH = "/org/freedesktop/Accounts";
 constexpr auto K_ACCOUNTS_IFACE = "org.freedesktop.Accounts";
 constexpr auto K_USER_IFACE = "org.freedesktop.Accounts.User";
+constexpr auto K_DCONF_SERVICE = "ca.desrt.dconf";
+constexpr auto K_DCONF_PATH = "/ca/desrt/dconf/Writer/user";
+constexpr auto K_DCONF_IFACE = "ca.desrt.dconf.Writer";
+constexpr auto K_KEY_PATH = "/org/gnome/desktop/interface/color-scheme";
 
 template <typename T> bool floatEq(T a, T b) {
     const T diff = std::fabs(a - b);
-    if (diff <= std::numeric_limits<T>::epsilon()) { return true; }
+    if (diff <= std::numeric_limits<T>::epsilon()) return true;
 
     const T largest = std::max(std::fabs(a), std::fabs(b));
     return diff <= largest * std::numeric_limits<T>::epsilon() * T{4};
@@ -61,19 +82,142 @@ bool looksIntegrated(const QString &desc) {
     };
 
     return std::ranges::any_of(kIntegratedMarkers, [&](const QString &marker) {
-        // NOLINTNEXTLINE(misc-include-cleaner)
         return desc.contains(marker, Qt::CaseInsensitive);
     });
 }
 
-} // namespace
+#ifdef __FreeBSD__
+constexpr int K_TZ_ZERO_C = 2731;
 
-// NOLINTBEGIN(misc-include-cleaner)
+qint64 readBootTimeSec() {
+    struct timeval boottime{};
+    auto size = sizeof(boottime);
+
+    if (sysctlbyname("kern.boottime", &boottime, &size, nullptr, 0) < 0) {
+        qCWarning(logSystem) << "Failed to read kern.boottime";
+        return 0;
+    }
+
+    if (boottime.tv_sec <= 0) {
+        qCWarning(logSystem) << "Invalid boottime reading";
+        return 0;
+    }
+
+    return static_cast<qint64>(boottime.tv_sec);
+}
+
+struct GpuCandidate {
+    QString description;
+    int bus = -1;
+    bool isVgaController = false; // subclass 0x00 vs 0x02 (3D controller)
+};
+
+std::optional<int> parseBus(const std::string &header) {
+    // "vgapci0@pci0:0:2:0:"
+    const auto pos = header.find("@pci");
+    if (pos == std::string::npos) return std::nullopt;
+
+    const char *afterPci =
+        std::next(header.c_str(), static_cast<std::ptrdiff_t>(pos + 4));
+
+    const char *colon1 = std::strchr(afterPci, ':');
+    if (!colon1) return std::nullopt;
+
+    const char *busStart = std::next(colon1, 1);
+
+    errno = 0;
+    char *endPtr = nullptr;
+    const qint64 bus = std::strtol(busStart, &endPtr, 10);
+
+    if (endPtr == busStart) return std::nullopt; // no digits found
+    if (errno == ERANGE || bus < std::numeric_limits<int>::min()
+        || bus > std::numeric_limits<int>::max()) {
+        return std::nullopt; // out of int range
+    }
+
+    return static_cast<int>(bus);
+}
+
+QString trimQuotes(std::string s) {
+    // "'Foo Corporation'" -> "Foo Corporation"
+    if (s.size() >= 2 && s.front() == '\'' && s.back() == '\'') {
+        s = s.substr(1, s.size() - 2);
+    }
+
+    return QString::fromStdString(s);
+}
+
+std::optional<float> readTempC(const char *oid) {
+    int raw = 0;
+    auto size = sizeof(raw);
+
+    if (sysctlbyname(oid, &raw, &size, nullptr, 0) < 0) return std::nullopt;
+    if (raw <= K_TZ_ZERO_C) return std::nullopt;
+
+    const float temp = static_cast<float>(raw - K_TZ_ZERO_C) / 10.0f;
+    return std::optional<float>(temp);
+}
+#endif
+
+QByteArray changeset(const QByteArray &value) {
+    QByteArray blob(K_KEY_PATH);
+    blob.append('\0');
+    const auto pathEnd = blob.size();
+
+    blob.append(QByteArray((8 - blob.size() % 8) % 8, '\0'));
+    blob.append(value).append('\0');
+    blob.append('\0').append('s');
+    blob.append('\0');
+    blob.append(static_cast<char>(pathEnd));
+    blob.append(static_cast<char>(blob.size()));
+
+    return blob;
+}
+
+} // namespace
 
 namespace topbar::system {
 
+void System::setThemeWithDark(bool dark) {
+    const char *value = dark ? "prefer-dark" : "prefer-light";
+
+    auto msg = QDBusMessage::createMethodCall(
+        K_DCONF_SERVICE, K_DCONF_PATH, K_DCONF_IFACE, "Change"
+    );
+
+    msg << changeset(value);
+
+    auto *watcher = new QDBusPendingCallWatcher(
+        QDBusConnection::sessionBus().asyncCall(msg), this
+    );
+
+    connect(
+        watcher, &QDBusPendingCallWatcher::finished, this,
+        [dark](QDBusPendingCallWatcher *w) {
+            const char *label = dark ? "dark" : "light";
+            const QDBusPendingReply<QString> reply = *w;
+
+            if (reply.isError()) {
+                qCWarning(logSystem) << "Failed to write color-scheme" << label
+                                     << ":" << reply.error().message();
+            } else {
+                qCInfo(logSystem) << "Color scheme:" << label;
+            }
+
+            w->deleteLater();
+        }
+    );
+}
+
 System::System(QObject *parent)
-    : QObject(parent), mPollTimer(new QTimer(this)) {
+    : QObject(parent)
+
+#ifdef __FreeBSD__
+      ,
+      mBootTimeSec(readBootTimeSec())
+#endif
+      ,
+      mPollTimer(new QTimer(this)) {
 #ifdef __linux__
     qCWarning(logSystem) << "Linux support is limited";
 #endif
@@ -98,8 +242,6 @@ System::System(QObject *parent)
 
     if (this->mPollingEnabled) { this->mPollTimer->start(); }
 }
-
-static constexpr int K_TZ_ZERO_C = 2731;
 
 int System::interval() const { return this->mPollTimer->interval(); }
 int System::installedMemory() const { return this->mInstalledMemory; }
@@ -254,95 +396,56 @@ void System::setUserIcon(const QString &path) {
 }
 
 #ifdef __FreeBSD__
-QString System::uptime() {
-    struct timeval boottime{};
-    auto size = sizeof(boottime);
+QString System::uptime() const {
+    if (this->mBootTimeSec <= 0) return QString();
 
-    if (sysctlbyname("kern.boottime", &boottime, &size, nullptr, 0) < 0) {
-        qCWarning(logSystem) << "Failed to read kern.boottime";
+    const auto now = static_cast<qint64>(time(nullptr));
+    if (now < this->mBootTimeSec) {
+        qCWarning(logSystem) << "Clock moved before boot time";
         return QString();
     }
 
-    const auto now = time(nullptr);
-
-    if (boottime.tv_sec <= 0 || now < boottime.tv_sec) {
-        qCWarning(logSystem) << "Invalid boottime reading";
-        return QString();
-    }
-
-    const auto totalSeconds = static_cast<qint64>(now - boottime.tv_sec);
-    const qint64 hours = totalSeconds / 3600;
-    const int minutes = static_cast<int>((totalSeconds % 3600) / 60);
-
+    const qint64 totalSeconds = now - this->mBootTimeSec;
     return QString("%1:%2")
-        .arg(hours, 2, 10, QChar('0'))
-        .arg(minutes, 2, 10, QChar('0'));
+        .arg(totalSeconds / 3600, 2, 10, QChar('0'))
+        .arg(static_cast<int>((totalSeconds % 3600) / 60), 2, 10, QChar('0'));
 }
-#endif
-
-#ifdef __FreeBSD__
-namespace {
-
-struct GpuCandidate {
-    QString description;
-    int bus = -1;
-    bool isVgaController = false; // subclass 0x00 vs 0x02 (3D controller)
-};
-
-#include <cerrno>
-#include <cstdlib>
-#include <cstring>
-#include <string>
-
-std::optional<int> parseBus(const std::string &header) {
-    // "vgapci0@pci0:0:2:0:"
-    const auto pos = header.find("@pci");
-    if (pos == std::string::npos) return std::nullopt;
-
-    const char *afterPci =
-        std::next(header.c_str(), static_cast<std::ptrdiff_t>(pos + 4));
-
-    const char *colon1 = std::strchr(afterPci, ':');
-    if (!colon1) return std::nullopt;
-
-    const char *busStart = std::next(colon1, 1);
-
-    errno = 0;
-    char *endPtr = nullptr;
-    const qint64 bus = std::strtol(busStart, &endPtr, 10);
-
-    if (endPtr == busStart) return std::nullopt; // no digits found
-    if (errno == ERANGE || bus < std::numeric_limits<int>::min()
-        || bus > std::numeric_limits<int>::max()) {
-        return std::nullopt; // out of int range
-    }
-
-    return static_cast<int>(bus);
-}
-
-QString trimQuotes(std::string s) {
-    // "'Foo Corporation'" -> "Foo Corporation"
-    if (s.size() >= 2 && s.front() == '\'' && s.back() == '\'') {
-        s = s.substr(1, s.size() - 2);
-    }
-    return QString::fromStdString(s);
-}
-
-} // namespace
 
 void System::detectGpu() {
-    FILE *pipe = popen("pciconf -lv 2>/dev/null", "r");
-    if (!pipe) {
-        qCWarning(logSystem) << "Failed to run pciconf";
+    QProcess pciconf;
+    pciconf.start(
+        QStringLiteral("pciconf"), QStringList{QStringLiteral("-lv")}
+    );
+
+    if (!pciconf.waitForStarted()) {
+        qCWarning(logSystem)
+            << "Failed to run pciconf:" << pciconf.errorString();
         return;
     }
 
+    if (!pciconf.waitForFinished(5000)) {
+        pciconf.kill();
+        pciconf.waitForFinished();
+        qCWarning(logSystem) << "pciconf timed out";
+        return;
+    }
+
+    if (pciconf.exitStatus() != QProcess::NormalExit
+        || pciconf.exitCode() != 0) {
+        qCWarning(logSystem) << "pciconf failed:" << pciconf.errorString();
+        return;
+    }
+
+    const QByteArray output = pciconf.readAllStandardOutput();
+
     std::vector<GpuCandidate> found;
     GpuCandidate current;
-    QString vendorName, deviceName, className, subclassName;
+    QString vendorName;
+    QString deviceName;
+    QString className;
+    QString subclassName;
     bool inBlock = false;
 
-    std::array<char, 512> lineBuf{};
     auto flushBlock = [&]() {
         if (inBlock && (className == "display")) {
             current.isVgaController = (subclassName == "VGA");
@@ -368,15 +471,16 @@ void System::detectGpu() {
         subclassName.clear();
     };
 
-    while (std::fgets(lineBuf.data(), lineBuf.size(), pipe)) {
-        std::string line(lineBuf.data());
+    for (const QByteArray &rawLine : output.split('\n')) {
+        const std::string line = rawLine.toStdString();
         // new device block starts with a non-indented line containing "@pci"
         if (!line.empty() && !std::isspace(static_cast<unsigned char>(line[0]))
             && line.find("@pci") != std::string::npos) {
             flushBlock();
             inBlock = true;
             current = GpuCandidate{};
-            if (auto bus = parseBus(line)) { current.bus = *bus; }
+
+            if (auto bus = parseBus(line)) current.bus = *bus;
             continue;
         }
 
@@ -392,10 +496,12 @@ void System::detectGpu() {
             while (!val.empty()
                    && std::isspace(static_cast<unsigned char>(val.back())))
                 val.pop_back();
+
             size_t start = 0;
             while (start < val.size()
                    && std::isspace(static_cast<unsigned char>(val[start])))
                 ++start;
+
             return val.substr(start);
         };
 
@@ -411,7 +517,6 @@ void System::detectGpu() {
     }
 
     flushBlock();
-    pclose(pipe);
 
     if (found.empty()) {
         qCWarning(logSystem) << "Failed to detect GPU";
@@ -445,6 +550,7 @@ void System::detectGpu() {
     qCDebug(logSystem) << "Main GPU:" << this->mGpu;
 }
 #endif
+
 #ifdef __FreeBSD__
 void System::detectMemory() {
     quint64 mem = 0;
@@ -494,9 +600,9 @@ void System::detectCpu() {
 #ifdef __FreeBSD__
 void System::updateCpu() {
     const auto wantedBytes =
-        static_cast<size_t>(this->mCpuCores * CPUSTATES) * sizeof(qint64);
+        static_cast<size_t>(this->mCpuCores) * CPUSTATES * sizeof(qint64);
 
-    auto ticks = QVector<qint64>(this->mCpuCores * CPUSTATES, 0);
+    auto ticks = QVector<qint64>(qsizetype{this->mCpuCores} * CPUSTATES, 0);
     auto returnedBytes = wantedBytes;
 
     if (sysctlbyname("kern.cp_times", ticks.data(), &returnedBytes, nullptr, 0)
@@ -508,7 +614,7 @@ void System::updateCpu() {
     const auto validCores =
         static_cast<int>(returnedBytes / sizeof(qint64)) / CPUSTATES;
 
-    if (validCores <= 0) { return; }
+    if (validCores <= 0) return;
 
     if (!this->mHasPrevTicks) {
         this->mPrevTicks = ticks;
@@ -545,7 +651,7 @@ void System::updateCpu() {
 
     this->mPrevTicks = ticks;
 
-    if (totalDelta <= 0) { return; }
+    if (totalDelta <= 0) return;
 
     const auto newUsage = std::clamp(
         static_cast<float>(totalDelta - idleDelta)
@@ -571,7 +677,7 @@ void System::updateMemory() {
         return;
     }
 
-    if (totalPages == 0) { return; }
+    if (totalPages == 0) return;
 
     auto activePages = 0u;
     auto wiredPages = 0u;
@@ -627,7 +733,7 @@ void System::updateDisk() {
         return;
     }
 
-    if (st.f_blocks == 0) { return; }
+    if (st.f_blocks == 0) return;
 
     // usable total = f_blocks - (f_bfree - f_bavail) [root-reserved blocks]
     // we use f_bavail so the value reflects what the user can actually use
@@ -655,21 +761,6 @@ void System::updateDisk() {
         this->mDiskUsage = newUsage;
         emit this->diskUsageChanged();
     }
-}
-#endif
-
-#ifdef __FreeBSD__
-std::optional<float> readTempC(const char *oid) {
-    int raw = 0;
-    auto size = sizeof(raw);
-    if (sysctlbyname(oid, &raw, &size, nullptr, 0) < 0) { return std::nullopt; }
-
-    // raw <= K_TZ_ZERO_C means 0°C or below
-    // (sensor uninitialised or broken)
-    if (raw <= K_TZ_ZERO_C) { return std::nullopt; }
-
-    const float temp = static_cast<float>(raw - K_TZ_ZERO_C) / 10.0f;
-    return std::optional<float>(temp);
 }
 #endif
 
@@ -732,7 +823,5 @@ void System::updateJails() {
     }
 }
 #endif
-
-// NOLINTEND(misc-include-cleaner)
 
 } // namespace topbar::system
