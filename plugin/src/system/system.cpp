@@ -4,14 +4,10 @@
 #include <QDBusInterface>
 #include <QProcess>
 #include <algorithm>
-#include <cctype>
-#include <cerrno>
-#include <cstddef>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <ctime>
-#include <iterator>
 #include <limits>
 #include <pwd.h>
 #include <qcontainerfwd.h>
@@ -34,17 +30,21 @@
 #include <qtmetamacros.h>
 #include <qurl.h>
 #include <qvariant.h>
-#include <string>
 #include <unistd.h>
 #include <vector>
 
 // clang-format off
 #ifdef __FreeBSD__
 #include <array>
+#include <cctype>
 #include <optional>
 #include <qtypes.h>
 #include <sys/param.h>
 #include <sys/jail.h>
+#include <iterator>
+#include <cstddef>
+#include <string>
+#include <cerrno>
 #include <sys/statvfs.h>
 #include <sys/sysctl.h>
 #include <sys/resource.h>
