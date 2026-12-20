@@ -12,6 +12,7 @@ Singleton {
     id: root
 
     readonly property string path: States.config + "/settings.json"
+    property bool loaded: false
     property alias general: settings.general
     property alias bar: settings.bar
     property alias desktop: settings.desktop
@@ -37,11 +38,13 @@ Singleton {
         watchChanges: Config.general.configWatch
 
         onFileChanged: reload()
+        onLoaded: root.loaded = true
         onAdapterUpdated: if (Config.general.configWatch)
                               writeAdapter()
         onLoadFailed: error => {
             if (error === FileViewError.FileNotFound)
                 writeAdapter();
+            root.loaded = true;
         }
         onSaveFailed: error => root.saveFailed()
         onSaved: root.saveSucceeded()

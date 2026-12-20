@@ -12,15 +12,21 @@ ShellRoot {
         Quickshell.watchFiles = false;
     }
 
-    Panel {}
-
     LazyLoader {
-        active: Config.dock.enabled
+        active: Config.loaded
 
-        Dock {}
+        Scope {
+            Panel {}
+
+            LazyLoader {
+                active: Config.dock.enabled
+
+                Dock {}
+            }
+
+            Backend {}
+        }
     }
-
-    Backend {}
 
     Connections {
         function onLastWindowClosed() {
