@@ -86,14 +86,6 @@ Item {
         }
     }
 
-    HoverFrame {
-        id: hoverActiveWindow
-
-        anchors.fill: parent
-        frameColor: root.colPassive
-        animDuration: root.animDuration
-    }
-
     Text {
         id: activeWindowTitle
 
