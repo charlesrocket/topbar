@@ -8,10 +8,10 @@ import qs.core
 Item {
     id: root
 
-    property color colMain: Theme.fg
+    property color colMain: Theme.isDark? Theme.fg : Theme.bg
     property color colBg: "transparent"
     property color colBorder: Theme.fg
-    property color colText: Theme.fg
+    property color colText: Theme.isDark? Theme.fg : Theme.fg
     property int slideDuration: Config.appearance.animDuration
     property int fontSize: Config.appearance.fontSize
     property string fontFamily: "FiraCode Nerd Font"
@@ -91,7 +91,7 @@ Item {
             id: layoutRect
 
             anchors.centerIn: parent
-            color: Theme.card
+            color: Theme.mode === "dark" ? Theme.card : Theme.border
             width: Math.ceil(Math.max(textA.contentWidth, textB.contentWidth))
                    + 11
             height: Math.ceil(Math.max(textA.contentHeight,

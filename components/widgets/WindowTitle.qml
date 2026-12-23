@@ -157,13 +157,11 @@ Item {
         hoverEnabled: !States.ecoMode
 
         onEntered: {
-            hoverActiveWindow.opacity = 1;
             dashboard.show = true;
             States.dashboardPresent = true;
         }
         onExited: {
             dashboard.timer.start();
-            hoverActiveWindow.opacity = 0;
         }
     }
 }

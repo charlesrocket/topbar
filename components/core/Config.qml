@@ -93,7 +93,7 @@ Singleton {
                 property JsonObject light: JsonObject {
                     property string bg: "#aaf5f5f5"
                     property string bgl: "#80ffffff"
-                    property string bge: "#cdcdcd"
+                    property string bge: "#f6f6f6"
                     property string fg: "#292929"
                     property string border: "#805d5d5d"
                     property string passive: "#a0a0a0"
