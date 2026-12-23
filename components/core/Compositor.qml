@@ -42,7 +42,7 @@ Item {
     }
 
     function pushWallpaper() {
-        let p = Utils.expandPath(Config.general.wallpaper);
+        let p = Utils.expandPath(Config.appearance.wallpaper);
         if (p.startsWith("file://"))
             p = p.substring("file://".length);
         if (p.startsWith("/"))

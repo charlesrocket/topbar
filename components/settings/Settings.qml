@@ -607,13 +607,6 @@ FloatingWindow {
                                             }
 
                                             SettingRow {
-                                                label: "Wallpaper"
-                                                targetObject: Config.general
-                                                targetProperty: "wallpaper"
-                                                valueType: "path"
-                                            }
-
-                                            SettingRow {
                                                 label: "Config watch"
                                                 targetObject: Config.general
                                                 targetProperty: "configWatch"
@@ -671,7 +664,7 @@ FloatingWindow {
                                     }
 
                                     SettingLabel {
-                                        label: "Geometry"
+                                        label: "Base"
                                     }
 
                                     ColumnLayout {
@@ -716,13 +709,6 @@ FloatingWindow {
                                         }
 
                                         SettingRow {
-                                            label: "Rounded corners"
-                                            targetObject: Config.appearance
-                                            targetProperty: "roundedCorners"
-                                            valueType: "bool"
-                                        }
-
-                                        SettingRow {
                                             label: "Corner radius"
                                             targetObject: Config.appearance
                                             targetProperty: "cornerRadius"
@@ -755,6 +741,13 @@ FloatingWindow {
                                             targetProperty: "shadows"
                                             valueType: "bool"
                                             last: true
+                                        }
+
+                                        SettingRow {
+                                            label: "Wallpaper"
+                                            targetObject: Config.appearance
+                                            targetProperty: "wallpaper"
+                                            valueType: "path"
                                         }
                                     }
 

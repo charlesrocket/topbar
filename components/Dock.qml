@@ -98,8 +98,7 @@ Scope {
                 //color: Qt.alpha(Theme.bg, 0.3)
                 border.color: Theme.border
                 border.width: Config.appearance.borderWidth
-                radius: Config.appearance.roundedCorners
-                        ? Config.appearance.cornerRadius : 0
+                radius: Config.appearance.cornerRadius
 
                 Behavior on reveal {
                     NumberAnimation {
