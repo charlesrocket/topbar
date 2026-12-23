@@ -8,10 +8,10 @@ import qs.core
 Item {
     id: root
 
-    property color colMain: Theme.isDark? Theme.fg : Theme.bg
+    property color colMain: Theme.isDark ? Theme.fg : Theme.bg
     property color colBg: "transparent"
     property color colBorder: Theme.fg
-    property color colText: Theme.isDark? Theme.fg : Theme.fg
+    property color colText: Theme.fg
     property int slideDuration: Config.appearance.animDuration
     property int fontSize: Config.appearance.fontSize
     property string fontFamily: "FiraCode Nerd Font"
