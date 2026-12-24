@@ -93,11 +93,6 @@ Item {
                 root.pushAnimDuration();
         }
 
-        function onRoundedCornersChanged() {
-            if (NullspaceIpc.available)
-                root.pushRoundedCorners();
-        }
-
         function onCornerRadiusChanged() {
             if (NullspaceIpc.available)
                 root.pushRoundedCorners();
@@ -118,15 +113,11 @@ Item {
                 root.pushShadows();
         }
 
-        target: Config.appearance
-    }
-
-    Connections {
         function onWallpaperChanged() {
             if (NullspaceIpc.available)
                 root.pushWallpaper();
         }
 
-        target: Config.general
+        target: Config.appearance
     }
 }
