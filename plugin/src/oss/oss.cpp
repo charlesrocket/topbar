@@ -529,7 +529,7 @@ void OSS::syncJackProperties() {
 
 void OSS::initializeJackStates() {
     QProcess sysctl;
-    sysctl.start("sysctl", QStringList() << "-a");
+    sysctl.start("sysctl", QStringList() << "dev.hdaa");
     if (!sysctl.waitForFinished(500)) {
         qCWarning(logOSS) << "sysctl timeout";
         return;
