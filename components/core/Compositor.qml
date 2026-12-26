@@ -21,6 +21,42 @@ Item {
         NullspaceIpc.setConfig("animations_duration_space", v);
     }
 
+    function pushColors() {
+        if (!NullspaceIpc.available)
+            return;
+
+        NullspaceIpc.setConfig("border_color_active", toCompositorColor(
+                                   Theme.accent));
+        NullspaceIpc.setConfig("border_color_inactive", toCompositorColor(
+                                   Theme.border));
+        NullspaceIpc.setConfig("deco_color_active", toCompositorColor(
+                                   Theme.bg));
+        NullspaceIpc.setConfig("deco_color_inactive", toCompositorColor(
+                                   Theme.bg));
+
+        NullspaceIpc.setConfig("deco_color_font_active", toCompositorColor(
+                                   Theme.fg));
+        NullspaceIpc.setConfig("deco_color_font_inactive", toCompositorColor(
+                                   Theme.fg));
+
+        NullspaceIpc.setConfig("deco_color_button_active", toCompositorColor(
+                                   Theme.accent));
+        NullspaceIpc.setConfig("deco_color_button_inactive", toCompositorColor(
+                                   Theme.fg));
+    }
+
+    function hexByte(v) {
+        v = Math.max(0, Math.min(255, Math.round(v)));
+        let s = v.toString(16);
+        return s.length === 1 ? "0" + s : s;
+    }
+
+    function toCompositorColor(c) {
+        return "#" + hexByte(c.r * 255) + hexByte(c.g * 255) + hexByte(c.b
+                                                                       * 255) + hexByte(
+                    c.a * 255);
+    }
+
     function pushRoundedCorners() {
         NullspaceIpc.setConfig("rounded_corners_radius", String(
                                    Config.appearance.cornerRadius));
@@ -51,11 +87,11 @@ Item {
             console.warn("Invalid wallpaper path:", p);
     }
 
-    // TODO push decoration colors
     function pushAll() {
         if (!NullspaceIpc.available)
             return;
         root.pushGaps();
+        root.pushColors();
         root.pushAnimDuration();
         root.pushRoundedCorners();
         root.pushBorderWidth();
@@ -119,5 +155,25 @@ Item {
         }
 
         target: Config.appearance
+    }
+
+    Connections {
+        function onBgChanged() {
+            Qt.callLater(root.pushColors);
+        }
+
+        function onFgChanged() {
+            Qt.callLater(root.pushColors);
+        }
+
+        function onAccentChanged() {
+            Qt.callLater(root.pushColors);
+        }
+
+        function onBorderChanged() {
+            Qt.callLater(root.pushColors);
+        }
+
+        target: Theme
     }
 }
