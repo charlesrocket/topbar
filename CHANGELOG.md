@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.7.1] - 2026-12-29
+
+### Bug Fixes
+
+- Improve system tracking
+- Take over system color scheme
+- Move bsd imports
+- Load config component first
+- Drop `HoverFrame`
+- Edit light colors
+- Update `Layout` colors
+- Move base variables
+- Update bridge
+- Push colors
+
+### Performance
+
+- Filter `initializeJackStates()` sysctl data
+
 ## [0.7.0] - 2026-12-19
 
 ### Bug Fixes
