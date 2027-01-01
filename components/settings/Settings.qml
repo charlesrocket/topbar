@@ -71,7 +71,6 @@ FloatingWindow {
     Rectangle {
         anchors.fill: parent
         color: Theme.bge
-        radius: Config.appearance.cornerRadius
 
         MouseArea {
             anchors.fill: parent
