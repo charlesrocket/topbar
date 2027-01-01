@@ -54,7 +54,7 @@ Singleton {
             return null;
         return outs.find(o => o.active) ?? outs[0];
     }
-    property var locale: Qt.locale(Config.general.locale)
+    readonly property var locale: Qt.locale(Config.general.locale)
     property bool ecoMode: false
     property bool barsLocked: false
     property bool sessionPresent: false
@@ -68,9 +68,9 @@ Singleton {
     property int dropdownY: 0
     property int dropdownHeight: 0
     property int dropdownWidth: 0
-    property bool fullScreen: ToplevelManager.activeToplevel
-                              ? ToplevelManager.activeToplevel.fullscreen :
-                                false
+    readonly property bool fullScreen: ToplevelManager.activeToplevel
+                                       ? ToplevelManager.activeToplevel.fullscreen :
+                                         false
     readonly property bool windowPresent: {
         if (root.isMango) {
             const outputs = MangoIpc.outputs;
@@ -105,18 +105,18 @@ Singleton {
     property string osName
     property string osPrettyName
     property string userName
-    property real cpuTemp: System.cpuTemp
-    property real pchTemp: System.pchTemp
-    property real cpuUsage: System.cpuUsage
-    property real cpuCores: System.cpuCores
-    property real diskUsage: System.diskUsage
-    property string diskMountPoint: System.diskMountPoint
-    property real memoryUsage: System.memoryUsage
-    property real cpu: System.cpu
-    property real gpu: System.gpu
-    property real mem: System.installedMemory
-    property var jails: System.jails
-    property int jailCount: System.jails.length
+    readonly property real cpuTemp: System.cpuTemp
+    readonly property real pchTemp: System.pchTemp
+    readonly property real cpuUsage: System.cpuUsage
+    readonly property real cpuCores: System.cpuCores
+    readonly property real diskUsage: System.diskUsage
+    readonly property string diskMountPoint: System.diskMountPoint
+    readonly property real memoryUsage: System.memoryUsage
+    readonly property real cpu: System.cpu
+    readonly property real gpu: System.gpu
+    readonly property real mem: System.installedMemory
+    readonly property var jails: System.jails
+    readonly property int jailCount: System.jails.length
     property string uptime: "00:00"
     property QtObject battery: QtObject {
         readonly property var device: UPower.displayDevice
