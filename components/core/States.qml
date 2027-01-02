@@ -205,6 +205,38 @@ Singleton {
         }
     }
 
+    function screenName(panel) {
+        if (panel && panel.screen)
+            return panel.screen.name;
+        return null;
+    }
+
+    function debugBars() {
+        const bars = [];
+        const panels = root.barPanels || [];
+
+        for (let i = 0; i < panels.length; i++) {
+            const panel = panels[i];
+            if (!panel)
+                continue;
+
+            const info = {};
+            info.screen = root.screenName(panel);
+            info.target = panel.ipcTarget || null;
+            info.visible = panel.barVisible;
+            bars.push(info);
+        }
+
+        const result = {};
+        result.locked = root.barsLocked;
+        result.anyVisible = root.anyBarVisible;
+        result.primary = root.screenName(root.primaryBarPanel);
+        result.active = root.screenName(root.barPanel);
+        result.bars = bars;
+
+        return JSON.stringify(result, null, 2);
+    }
+
     function barForScreen(screen) {
         if (!screen)
             return null;
@@ -261,15 +293,6 @@ Singleton {
             if (p.setBarVisible)
                 p.setBarVisible(true);
         });
-    }
-
-    function barNames() {
-        const out = [];
-        root.forEachBar(p => {
-            if (p.screen && p.screen.name)
-                out.push(p.screen.name);
-        });
-        return out.join(",");
     }
 
     function requestOsd(icon, value, muted) {

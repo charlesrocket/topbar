@@ -23,6 +23,9 @@ Variants {
         property bool barVisible: true
         property bool barEnabled: true
         readonly property int barArea: Config.bar.height + Config.bar.padding
+        readonly property string ipcTarget: screenSlug.length > 0 ? "bar-"
+                                                                    + screenSlug :
+                                                                    ""
 
         function setBarVisible(v) {
             root.barVisible = v;
@@ -125,23 +128,23 @@ Variants {
             active: root.screenSlug.length > 0
 
             sourceComponent: IpcHandler {
-                function hide() {
+                function hide(): void {
                     root.setBarVisible(false);
                 }
 
-                function reveal() {
+                function reveal(): void {
                     root.setBarVisible(true);
                 }
 
-                function toggle() {
+                function toggle(): void {
                     root.setBarVisible(!root.barVisible);
                 }
 
-                function outputName() {
+                function outputName(): string {
                     return root.screen ? root.screen.name : "";
                 }
 
-                target: "bar-" + root.screenSlug
+                target: root.ipcTarget
             }
         }
 

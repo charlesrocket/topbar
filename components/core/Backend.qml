@@ -20,42 +20,41 @@ Scope {
     }
 
     IpcHandler {
-        function launcher() {
+        function launcher(): void {
             if (Config.desktop.launcher)
                 States.launcherPresent = true;
             else
                 console.warn("Launcher disabled");
         }
 
-        function preferences() {
+        function preferences(): void {
             States.settingsPresent = true;
         }
 
-        function logout() {
+        function logout(): void {
             States.sessionPresent = true;
         }
 
-        function lock() {
+        function lock(): void {
             root.lockScreen();
         }
 
-        function bars() {
-            return States.barPanels.map(p => p.screen ? p.screen.name :
-                                                        "").filter(n
-                                                                   => n.length
-                                                                      > 0).join(
-                        ",");
-        }
-
-        function hideAllBars() {
+        function hideAllBars(): void {
             States.hideAllBars();
         }
 
-        function revealAllBars() {
+        function revealAllBars(): void {
             States.revealAllBars();
         }
 
-        function diagnostics() {
+        function bars(): string {
+            return States.barPanels.map(p => p?.ipcTarget ?? "").filter(t
+                                                                        => t.length
+                                                                           > 0).join(
+                        ",");
+        }
+
+        function diagnostics(): string {
             return States.debugBars();
         }
 
